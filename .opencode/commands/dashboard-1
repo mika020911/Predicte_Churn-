@@ -1,0 +1,26 @@
+---
+description: Dashboard (frontend) : indicateurs, répartition du risque, top clients, facteurs, actions
+agent: build
+---
+ÉTAPE DASHBOARD-1 (FRONTEND uniquement) : améliore app/dashboard/page.tsx avec des données déjà fournies par l'API. Ne modifie ni le backend ni package.json. AUCUNE dépendance : graphiques en SVG/CSS.
+Ouvre seulement : app/dashboard/page.tsx, features/customers/{api/customers-api.ts,types.ts,risk.ts}, features/retention/{api/retention-api.ts,types.ts,labels.ts}, features/imports/{api/imports-api.ts,types.ts,status.ts}. Liste en 5 lignes max, puis code.
+
+## Architecture
+- Feature-first : features/dashboard/{api/dashboard-api.ts, components/*, types.ts, utils.ts}. page.tsx devient mince (composition). Utilise les clients API existants (customers-api, retention-api, imports-api) à la place des fetch bruts, de API_URL et des types dupliqués actuels de page.tsx, que tu supprimes.
+- Chargement en parallèle (Promise.all). Chaque bloc a son propre état de chargement (squelette animate-pulse bg-blue-50) et d'erreur, sans bloquer les autres.
+
+## Blocs (dans cet ordre, après le bandeau de bienvenue existant)
+1. Indicateurs (4 cartes, style des cartes actuelles) : Clients évalués ; Risque élevé (nombre + « x % des clients » = high/total) ; Actions en retard (actions?overdue=true) ; Actions à faire (status=todo).
+2. Répartition du risque : donut SVG (circle + stroke-dasharray) depuis zone_counts, légende avec nombres et %, couleurs vert/orange/rouge cohérentes avec zoneBadgeClass. Alternative accessible : aria-label + liste texte.
+3. Clients les plus à risque : customers?page=1&page_size=5 (déjà trié par score décroissant). Pour chacun : initiales, nom ou external_id, score (formatScore), badge de zone (zoneBadgeClass, zoneLabel), premier facteur (featureLabel du premier top_reasons), lien vers /dashboard/customers/[id]. Lien « Voir tous les clients ».
+4. Facteurs de risque fréquents : customers?zone=high&page_size=100 ; compte les features des top_reasons (featureLabel) ; 5 premières en barres horizontales (largeur = part des clients concernés), avec la mention « sur les 100 clients au score le plus élevé ». État vide explicite s'il n'y a aucun client à risque élevé.
+5. Actions de rétention : les 5 prochaines actions à faire ou en retard (type, échéance en français, badge « En retard » si due_date est passée), lien vers /dashboard/actions.
+6. Imports récents : conserve le bloc actuel ; ajoute le taux de réussite par import (importées / total) et la date du dernier import dans l'en-tête.
+
+## Règles
+- Palette du projet (blanc, noir, blue-*, violet-100) ; vert/orange/rouge réservés aux niveaux de risque. Libellés en français.
+- Animations : uniquement transform et opacity ; barres (scaleX) et donut (stroke-dashoffset) en 0.6s, cartes en fade-up décalées de 80 ms ; prefers-reduced-motion respecté.
+- Aucune donnée inventée : états vides explicites quand l'API renvoie 0. Aucun token dans les logs.
+
+## Fin d'étape
+Lance UNE seule fois : cd churn-saas/frontend && npx tsc --noEmit && npx next lint. Résumé de 15 lignes max, puis ARRÊTE-TOI. Je fais le commit.

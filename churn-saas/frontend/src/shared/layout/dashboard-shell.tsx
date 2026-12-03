@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/features/auth/context/auth-context";
 import { DashboardNav } from "./dashboard-nav";
@@ -15,8 +15,32 @@ const pageTitles: Array<{ prefix: string; title: string }> = [
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [transitionsReady, setTransitionsReady] = useState(false);
+
+  useEffect(() => {
+    try {
+      setCollapsed(localStorage.getItem("churnsight_sidebar_collapsed") === "1");
+    } catch {
+      // localStorage indisponible : on garde l'état par défaut.
+    }
+    setTransitionsReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!transitionsReady) return;
+
+    try {
+      localStorage.setItem(
+        "churnsight_sidebar_collapsed",
+        collapsed ? "1" : "0",
+      );
+    } catch {
+      // localStorage indisponible : la préférence n'est pas persistée.
+    }
+  }, [collapsed, transitionsReady]);
 
   const pageTitle =
     pageTitles.find(
@@ -24,22 +48,23 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         pathname === item.prefix || pathname.startsWith(`${item.prefix}/`),
     )?.title ?? "ChurnSight";
 
-  const initials =
-    user?.full_name
-      ?.trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join("") || "U";
-
   return (
     <div className="min-h-screen bg-[#f5f8ff] text-black">
       <DashboardNav
         mobileOpen={mobileOpen}
         onNavigate={() => setMobileOpen(false)}
+        collapsed={collapsed}
+        onToggleCollapsed={() => setCollapsed((value) => !value)}
+        transitionsReady={transitionsReady}
       />
 
-      <div className="min-h-screen lg:pl-[270px]">
+      <div
+        className={`min-h-screen ${
+          transitionsReady
+            ? "lg:transition-[padding] lg:duration-200 lg:ease-in-out motion-reduce:lg:transition-none"
+            : ""
+        } ${collapsed ? "lg:pl-20" : "lg:pl-[270px]"}`}
+      >
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-blue-100 bg-white px-4 sm:px-8">
           <div className="flex items-center gap-3">
             <button
@@ -70,38 +95,20 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden text-right sm:block">
-              <p className="max-w-48 truncate text-sm font-semibold text-black">
-                {user?.full_name ?? "Mon compte"}
-              </p>
-              <p className="max-w-48 truncate text-xs text-black">
-                {user?.email ?? ""}
-              </p>
-            </div>
-
-            <span
-              aria-label={`Compte ${user?.full_name ?? ""}`}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-100 font-bold text-violet-950"
-            >
-              {initials}
-            </span>
-
-            <button
-              type="button"
-              onClick={logout}
-              title="Se déconnecter"
-              className="flex h-10 items-center gap-2 rounded-xl border border-blue-200 px-3 text-sm font-semibold text-black transition hover:bg-blue-50"
-            >
-              <img
-                src="/icons/logout.png"
-                alt=""
-                aria-hidden="true"
-                className="h-5 w-5 object-contain"
-              />
-              <span className="hidden sm:inline">Déconnexion</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={logout}
+            title="Se déconnecter"
+            className="flex h-10 items-center gap-2 rounded-xl border border-blue-200 px-3 text-sm font-semibold text-black transition hover:bg-blue-50"
+          >
+            <img
+              src="/icons/logout.png"
+              alt=""
+              aria-hidden="true"
+              className="h-5 w-5 object-contain"
+            />
+            <span className="hidden sm:inline">Déconnexion</span>
+          </button>
         </header>
 
         <main className="mx-auto max-w-[1500px] p-4 sm:p-8">{children}</main>

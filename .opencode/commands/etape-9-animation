@@ -1,0 +1,30 @@
+---
+description: Après connexion : courte animation ChurnSight avant d'entrer dans le dashboard
+agent: build
+---
+ÉTAPE ANIMATION-CONNEXION (FRONTEND uniquement) : affiche une courte animation plein écran « ChurnSight » juste après une connexion réussie, avant l'arrivée sur /dashboard. Ne touche ni au backend, ni à app/dashboard/*, ni à shared/layout/dashboard-shell.tsx, ni au README, ni à package.json. AUCUNE dépendance (CSS + React uniquement).
+Ouvre seulement : features/auth/context/auth-context.tsx, app/globals.css (section Landing), features/landing/components/intro-loader.tsx et brand.tsx. Liste en 5 lignes max, puis code.
+
+## Architecture (feature-first)
+- brand.tsx doit être dans shared/layout/brand.tsx. S'il est encore dans features/landing/components/, déplace-le et mets à jour tous les imports (une feature n'importe pas une autre feature).
+- Crée features/auth/components/welcome-splash.tsx ("use client"). Il importe Brand depuis shared/layout/brand.
+- Dans auth-context.tsx, ajoute un état `welcome` (null | { name: string }). Dans `login` ET `acceptInvitation`, juste après setUser(userData) et AVANT router.push('/dashboard') : si window.matchMedia("(prefers-reduced-motion: reduce)").matches est faux, fais setWelcome({ name: prénom }) où prénom = premier mot de userData.full_name (vide si absent). N'ajoute rien à register ni à logout. Une connexion en échec n'affiche rien.
+- Dans le JSX d'AuthProvider, rends <WelcomeSplash name=... onDone={() => setWelcome(null)} /> à côté de {children} quand welcome n'est pas null.
+- Ne modifie rien d'autre dans auth-context.tsx (pas de refactor).
+
+## Rendu du splash
+- Overlay fixed inset-0 z-[60], fond blanc, contenu centré. Le router.push part tout de suite derrière : le dashboard se charge pendant l'animation.
+- Le nom « ChurnSight » (Brand, en text-4xl sm:text-5xl) apparaît avec la même révélation mot par mot que le loader de la page d'accueil (« Churn » puis « Sight », 0.6s, cubic-bezier(.22,1,.36,1), 100 ms d'écart). Réutilise les keyframes de la section /* Landing */ ; --ease-out étant défini sur `.landing`, définis-le sur l'overlay.
+- Dessous, si le prénom existe : « Bienvenue, {prénom} » en text-blue-900, fade-up 0.5s, délai .5s.
+- Sous le nom, un fin trait blue-700 (h-0.5, w-24, rounded-full) qui se remplit en scaleX 0→1, origine gauche, 0.9s, ease-out.
+- Durée totale ≤ 1,4 s : l'animation d'entrée dure environ 1 s, puis l'overlay disparaît en fondu .4s. Le composant retire onDone à la fin (animationend ou setTimeout de secours à 1 500 ms). Aucune boucle.
+- Uniquement transform et opacity. Les couleurs restent dans la palette (blanc, noir, blue-700/800/900).
+
+## Accessibilité et robustesse
+- role="status" aria-live="polite" avec un texte sr-only « Connexion réussie, ouverture de votre espace ». Les éléments décoratifs sont aria-hidden.
+- L'overlay bloque les clics pendant ≤ 1,4 s, puis disparaît toujours (jamais de blocage permanent, y compris si le dashboard échoue).
+- prefers-reduced-motion: reduce : aucun splash (voir plus haut), navigation directe.
+- Pas d'animation au rechargement du dashboard ni lors de la déconnexion.
+
+## Fin d'étape
+Lance UNE seule fois : cd churn-saas/frontend && npx tsc --noEmit && npx next lint. Résumé de 10 lignes max : fichiers créés/modifiés, écarts avec ce prompt, questions. Puis ARRÊTE-TOI. Je fais le commit.

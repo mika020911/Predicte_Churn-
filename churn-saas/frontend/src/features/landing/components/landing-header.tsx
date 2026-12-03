@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Brand } from "./brand";
+import { Brand } from "@/shared/layout/brand";
 
 export function LandingHeader() {
   const [scrolled, setScrolled] = useState(false);

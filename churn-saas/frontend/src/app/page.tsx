@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Brand } from "@/features/landing/components/brand";
+import { Brand } from "@/shared/layout/brand";
 import { IntroLoader } from "@/features/landing/components/intro-loader";
 import { LandingHeader } from "@/features/landing/components/landing-header";
 import { Marquee } from "@/features/landing/components/marquee";

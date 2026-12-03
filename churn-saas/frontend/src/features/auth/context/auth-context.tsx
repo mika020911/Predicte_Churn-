@@ -12,6 +12,7 @@ import {
 } from "../api/auth-api";
 import { acceptInvitationApi } from "@/features/team/api/team-api";
 import type { AcceptInvitationPayload } from "@/features/team/types";
+import { WelcomeSplash } from "../components/welcome-splash";
 import { createContext } from "react";
 import { useState, useEffect, useContext } from "react";
 import { useRouter } from "next/navigation";
@@ -32,7 +33,16 @@ export function AuthProvider ({children}: {children: React.ReactNode}) {
     const [user, setUser] = useState<User | null>(null);
     const [token, setToken] = useState<string |null>(null);
     const [loading, setLoading] = useState<boolean>(true);
+    const [welcome, setWelcome] = useState<{ name: string } | null>(null);
     const router = useRouter();
+
+    const showWelcome = (fullName: string) => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+        const firstName = (fullName ?? "").trim().split(/\s+/)[0] ?? "";
+        setWelcome({ name: firstName });
+    };
 
     useEffect(()=> {
         const stroredToken = localStorage.getItem('churnsight_token');
@@ -57,6 +67,7 @@ export function AuthProvider ({children}: {children: React.ReactNode}) {
         setToken(data.access_token);
         const userData = await getMeApi(data.access_token);
         setUser(userData);
+        showWelcome(userData.full_name);
         router.push('/dashboard');
     };
     
@@ -74,6 +85,7 @@ export function AuthProvider ({children}: {children: React.ReactNode}) {
         setToken(data.access_token);
         const userData = await getMeApi(data.access_token);
         setUser(userData);
+        showWelcome(userData.full_name);
         router.push('/dashboard');
     };
 
@@ -88,6 +100,9 @@ export function AuthProvider ({children}: {children: React.ReactNode}) {
     return(
         <AuthContext.Provider value={{user, token, loading, login, register, acceptInvitation, logout}}>
             {children}
+            {welcome ? (
+                <WelcomeSplash name={welcome.name} onDone={() => setWelcome(null)} />
+            ) : null}
         </AuthContext.Provider>
     );
 }

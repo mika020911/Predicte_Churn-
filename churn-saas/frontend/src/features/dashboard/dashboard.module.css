@@ -1,0 +1,57 @@
+/* Animations du tableau de bord : transform et opacity uniquement. */
+
+.card {
+  animation: dashboard-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes dashboard-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.barFill {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: dashboard-bar 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dashboard-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.donutSegment {
+  animation: dashboard-donut 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dashboard-donut {
+  from {
+    stroke-dashoffset: var(--dash-from);
+  }
+  to {
+    stroke-dashoffset: var(--dash-to);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .barFill,
+  .donutSegment {
+    animation: none !important;
+  }
+
+  .barFill {
+    transform: scaleX(1);
+  }
+
+  .donutSegment {
+    stroke-dashoffset: var(--dash-to);
+  }
+}

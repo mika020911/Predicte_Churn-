@@ -153,6 +153,14 @@ export async function getPlanOptions(token: string): Promise<PlanOption[]> {
   return response.json();
 }
 
+export async function downloadImportTemplate(token: string): Promise<void> {
+  await downloadFile(
+    token,
+    `${API_URL}/imports/template`,
+    "modele_import_churnsight.csv",
+  );
+}
+
 export async function exportImportReport(
   token: string,
   importId: number,

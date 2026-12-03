@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useState } from "react";
 import { useAuth } from "@/features/auth/context/auth-context";
 import {
+  downloadImportTemplate,
   previewCsv,
   saveColumnMapping,
   uploadCsv,
@@ -12,6 +13,7 @@ ImportPreview,
 ImportBatch,
 } from "../types"
 import { importStatusLabel } from "../status";
+import { FileDropzone } from "./file-dropzone";
 
 export function ImportMappingForm() {
   const { token } = useAuth();
@@ -24,17 +26,39 @@ export function ImportMappingForm() {
   const [batch, setBatch] = useState<ImportBatch | null>(null);
   const [loadingPreview, setLoadingPreview] = useState(false);
   const [loadingImport, setLoadingImport] = useState(false);
+  const [templateLoading, setTemplateLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  function selectFile(event: ChangeEvent<HTMLInputElement>) {
-    const selectedFile = event.target.files?.[0] ?? null;
-
-    setFile(selectedFile);
+  function handleFile(nextFile: File | null) {
+    setFile(nextFile);
     setPreview(null);
     setMapping({});
     setPlanOrder([]);
     setBatch(null);
     setError(null);
+  }
+
+  async function handleTemplate() {
+    setError(null);
+
+    if (!token) {
+      setError("Connecte-toi pour télécharger le modèle.");
+      return;
+    }
+
+    setTemplateLoading(true);
+
+    try {
+      await downloadImportTemplate(token);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Impossible de télécharger le modèle.",
+      );
+    } finally {
+      setTemplateLoading(false);
+    }
   }
 
   async function handlePreview() {
@@ -187,31 +211,14 @@ export function ImportMappingForm() {
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 p-6 text-black">
-      <header>
-        <h1 className="text-3xl font-bold text-black">Importer un fichier</h1>
-        <p className="mt-2 text-black">
-          Choisis un fichier CSV ou Excel, vérifie ses colonnes et associe-les
-          aux champs attendus avant l’import.
-        </p>
-      </header>
-
-      <section className="space-y-4 rounded-xl border border-slate-300 bg-white p-6">
-        <label className="block">
-          <span className="mb-2 block font-medium text-black">
-            Fichier CSV ou Excel (.xlsx)
-          </span>
-          <input
-            type="file"
-            accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            onChange={selectFile}
-            className="block w-full text-black"
-          />
-        </label>
-
-        {file && (
-          <p className="text-black">Fichier sélectionné : {file.name}</p>
-        )}
-
+      <FileDropzone
+        file={file}
+        onFile={handleFile}
+        onTemplate={handleTemplate}
+        templateLoading={templateLoading}
+        error={error}
+        disabled={loadingPreview || loadingImport}
+      >
         <button
           type="button"
           onClick={handlePreview}
@@ -220,16 +227,7 @@ export function ImportMappingForm() {
         >
           {loadingPreview ? "Lecture du fichier…" : "Prévisualiser"}
         </button>
-
-        {error && (
-          <p
-            role="alert"
-            className="rounded-md border border-red-300 bg-red-50 p-3 text-red-900"
-          >
-            {error}
-          </p>
-        )}
-      </section>
+      </FileDropzone>
 
       {preview && (
         <section className="space-y-5 rounded-xl border border-slate-300 bg-white p-6">

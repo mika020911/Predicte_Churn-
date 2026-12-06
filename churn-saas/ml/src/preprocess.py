@@ -40,7 +40,7 @@ def main():
             f"   {part[DATE_COLUMN].min().date()} -> {part[DATE_COLUMN].max().date()}"
         )
 
-    # Contrôle : aucune période ne doit chevaucher la suivante
+    # Contrôle 
     assert parts["train"][DATE_COLUMN].max() < parts["val"][DATE_COLUMN].min()
     assert parts["val"][DATE_COLUMN].max() < parts["test"][DATE_COLUMN].min()
     assert sum(len(p) for p in parts.values()) == len(df)

@@ -99,9 +99,7 @@ def generate_churn_dataset(n_samples=N_SAMPLES, churn_rate=CHURN_RATE, seed=RAND
         - 1.5 * (frequency_trend_30d - 1)
         - 1.2 * engagement_breadth
         + 0.6 * payment_failures_90d
-        - 0.6 * plan_tier_rank  # les offres haut de gamme partent un peu moins
-        
-        # effets non linéaires : seuils et interactions
+        - 0.6 * plan_tier_rank  
         + NONLINEAR_STRENGTH * (
             0.8 * (recency_days > 30)
             + 0.7 * ((tenure_months <= 3) & (contract_type == 0))

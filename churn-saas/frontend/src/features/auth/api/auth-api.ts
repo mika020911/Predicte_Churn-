@@ -5,6 +5,8 @@ import type {
   User,
 } from "../types";
 
+import { apiErrorMessage } from "@/shared/lib/api-error";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
 
 export async function registerAPI(payload:RegisterPayload): Promise <User>{
@@ -15,7 +17,7 @@ export async function registerAPI(payload:RegisterPayload): Promise <User>{
 });
     if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.detail || 'Échec lors de la création du compte');
+    throw new Error(apiErrorMessage(errorData, 'Échec lors de la création du compte'));
     }
 
     return response.json();
@@ -29,7 +31,7 @@ export async function loginApi (payload:LoginPayload): Promise<TokenResponse> {
     });
     if (!response.ok){
         const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.detail || 'Email ou mot de passe incorrect');
+        throw new Error(apiErrorMessage(errorData, 'Email ou mot de passe incorrect'));
     }
     return response.json();
 }
@@ -62,9 +64,7 @@ export async function requestPasswordReset(email: string): Promise<string> {
 
   if (!response.ok) {
     throw new Error(
-      typeof body.detail === "string"
-        ? body.detail
-        : "Impossible de demander la réinitialisation.",
+      apiErrorMessage(body, "Impossible de demander la réinitialisation."),
     );
   }
 
@@ -89,11 +89,7 @@ export async function submitNewPassword(
   const body = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(
-      typeof body.detail === "string"
-        ? body.detail
-        : "Le lien est invalide ou expiré.",
-    );
+    throw new Error(apiErrorMessage(body, "Le lien est invalide ou expiré."));
   }
 
   return body.message;

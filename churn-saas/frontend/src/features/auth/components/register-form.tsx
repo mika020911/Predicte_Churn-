@@ -35,9 +35,9 @@ export function RegisterForm() {
 
     try {
       await register({
-        full_name: fullName,
-        organization_name: organizationName,
-        email,
+        full_name: fullName.trim(),
+        organization_name: organizationName.trim(),
+        email: email.trim(),
         password,
       });
     } catch (err) {

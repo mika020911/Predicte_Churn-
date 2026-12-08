@@ -8,20 +8,14 @@ import type {
   MemberUpdatePayload,
 } from "../types";
 
+import { apiErrorMessage } from "@/shared/lib/api-error";
+
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
 
 /** Extrait un message lisible d'une erreur FastAPI (chaîne ou validation). */
 function errorMessage(body: unknown, fallback: string): string {
-  if (body && typeof body === "object" && "detail" in body) {
-    const detail = (body as { detail: unknown }).detail;
-    if (typeof detail === "string") return detail;
-    if (Array.isArray(detail) && detail.length > 0) {
-      const first = detail[0] as { msg?: unknown };
-      if (typeof first?.msg === "string") return first.msg;
-    }
-  }
-  return fallback;
+  return apiErrorMessage(body, fallback);
 }
 
 function authHeaders(token: string): Record<string, string> {

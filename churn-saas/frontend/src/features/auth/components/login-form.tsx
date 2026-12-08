@@ -21,7 +21,7 @@ export function LoginForm() {
     setLoading(true);
 
     try {
-      await login({ email, password });
+      await login({ email: email.trim(), password });
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Impossible de se connecter.",

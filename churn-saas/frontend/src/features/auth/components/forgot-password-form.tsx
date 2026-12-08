@@ -19,7 +19,7 @@ export function ForgotPasswordForm() {
     setLoading(true);
 
     try {
-      const result = await requestPasswordReset(email);
+      const result = await requestPasswordReset(email.trim());
       setMessage(result);
     } catch (err) {
       setError(

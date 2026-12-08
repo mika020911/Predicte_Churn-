@@ -5,17 +5,23 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useAuth } from "@/features/auth/context/auth-context";
 import { canWrite } from "@/features/auth/permissions";
-import { RetentionPanel } from "@/features/retention/components/retention-panel";
-import { getCustomer } from "../api/customers-api";
+import { useCustomerRetention } from "@/features/retention/hooks/use-customer-retention";
 import {
-  featureLabel,
-  formatScore,
-  zoneBadgeClass,
-  zoneLabel,
-} from "../risk";
+  ActionJournal,
+  NewActionDialog,
+  RetentionFollowUp,
+  SuggestedActions,
+} from "@/features/retention/components/retention-panel";
+import { Badge, Button, ButtonLink, Card, Disclosure, Eyebrow, Skeleton } from "@/shared/ui";
+import { getCustomer } from "../api/customers-api";
+import { featureLabel, formatScore, zoneLabel, zoneTone } from "../risk";
 import type { CustomerDetail as CustomerDetailData } from "../types";
-import { ScoreSimulator } from "./score-simulator";
-import { CustomerHistory } from "./customer-history";
+import {
+  HistoryTable,
+  ScoreCurve,
+  formatDelta,
+  useCustomerHistory,
+} from "./customer-history";
 
 function formatDate(value: string): string {
   return new Date(value).toLocaleDateString("fr-FR", {
@@ -23,7 +29,7 @@ function formatDate(value: string): string {
   });
 }
 
-function formatMetric(key: string, value: number): string {
+export function formatMetric(key: string, value: number): string {
   switch (key) {
     case "tenure_months":
       return `${value} mois`;
@@ -70,7 +76,7 @@ const OBSERVATION_KEYS: MetricKey[] = [
 
 export function CustomerDetail() {
   const params = useParams<{ id: string }>();
-  const { token, user } = useAuth();
+  const { token } = useAuth();
 
   const [customer, setCustomer] = useState<CustomerDetailData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -119,7 +125,12 @@ export function CustomerDetail() {
 
   if (loading) {
     return (
-      <div className="text-ink">Chargement de la fiche client…</div>
+      <div className="space-y-6" aria-busy="true">
+        <Skeleton className="h-5 w-48" />
+        <Skeleton className="h-40 w-full rounded-card" />
+        <Skeleton className="h-56 w-full rounded-card" />
+        <span className="sr-only">Chargement de la fiche client…</span>
+      </div>
     );
   }
 
@@ -131,7 +142,7 @@ export function CustomerDetail() {
         </p>
         <Link
           href="/dashboard/customers"
-          className="text-brand-800 underline"
+          className="text-sm font-semibold text-brand-700 underline-offset-4 hover:underline"
         >
           Retour à la liste des clients
         </Link>
@@ -141,185 +152,277 @@ export function CustomerDetail() {
 
   if (!customer) return null;
 
+  return <CustomerDetailView customer={customer} />;
+}
+
+function CustomerDetailView({ customer }: { customer: CustomerDetailData }) {
+  const { user } = useAuth();
+  const writable = canWrite(user?.role);
+  const [actionOpen, setActionOpen] = useState(false);
+
+  const retention = useCustomerRetention({
+    customerId: customer.customer_id,
+    retentionStatus: customer.retention_status,
+    ownerUserId: customer.owner_user_id,
+  });
+  const history = useCustomerHistory(customer.customer_id);
+  const lastDelta =
+    history.items.length > 1 ? history.items[history.items.length - 1].delta : null;
+
   const shapEntries = Object.entries(customer.shap_values).sort(
     (a, b) => Math.abs(b[1]) - Math.abs(a[1]),
   );
-  const maxImpact = Math.max(
-    ...shapEntries.map(([, impact]) => Math.abs(impact)),
-    0.0001,
-  );
+  const maxImpact = Math.max(...shapEntries.map(([, impact]) => Math.abs(impact)), 0.0001);
+
+  const reasons = customer.top_reasons.slice(0, 3);
+  const maxReason = Math.max(...reasons.map((reason) => Math.abs(reason.impact)), 0.0001);
+  const observation = customer.observation as unknown as Record<string, number>;
+
+  const contact = [customer.email, customer.phone_number].filter(Boolean).join(" · ");
+  const openActions = retention.actions.filter((action) => action.status !== "done").length;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 text-ink">
+    <div className="mx-auto max-w-6xl space-y-6 text-ink">
       <Link
         href="/dashboard/customers"
-        className="inline-block text-brand-800 underline underline-offset-4 hover:text-brand-950"
+        className="inline-flex items-center gap-1 text-sm font-semibold text-ink-soft transition-colors hover:text-ink"
       >
-        ← Retour à la liste des clients
+        <span aria-hidden="true">←</span> Clients
       </Link>
 
-      <header className="flex flex-col gap-4 rounded-card border border-line bg-white p-6 shadow-card sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-900">
-            Fiche client
-          </p>
-          <h1 className="mt-2 font-display text-3xl font-semibold tracking-display text-ink sm:text-[2.5rem] sm:leading-[1.1]">
-            {customer.name || customer.external_id}
-          </h1>
-          <p className="mt-1 text-ink-soft">
-            Identifiant : {customer.external_id}
-          </p>
-          <div className="mt-3 space-y-1 text-sm text-ink">
-            <p>Email : {customer.email || "—"}</p>
-            <p>Téléphone : {customer.phone_number || "—"}</p>
+      {/* 1. Synthèse */}
+      <Card as="header" className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display text-3xl font-semibold tracking-display text-ink sm:text-[2.25rem] sm:leading-[1.1]">
+              {customer.name || customer.external_id}
+            </h1>
+            <Badge tone={zoneTone(customer.risk_level)} dot>
+              Risque {zoneLabel(customer.risk_level).toLowerCase()}
+            </Badge>
           </div>
+          <p className="mt-2 text-sm text-ink-soft">
+            {customer.external_id}
+            {contact ? ` · ${contact}` : ""}
+          </p>
         </div>
 
-        <span
-          className={`inline-flex h-fit rounded-full px-4 py-2 text-sm font-bold ${zoneBadgeClass(
-            customer.risk_level,
-          )}`}
-        >
-          Risque {zoneLabel(customer.risk_level).toLowerCase()}
-        </span>
-      </header>
-
-      <section className="grid gap-4 sm:grid-cols-3">
-        <article className="rounded-card border border-line bg-white p-5 shadow-card">
-          <p className="font-semibold text-ink">Score de risque</p>
-          <p className="mt-2 text-3xl font-bold text-ink">
-            {formatScore(customer.score)}
-          </p>
-        </article>
-        <article className="rounded-card border border-line bg-white p-5 shadow-card">
-          <p className="font-semibold text-ink">Zone</p>
-          <p className="mt-2 text-3xl font-bold text-ink">
-            {zoneLabel(customer.risk_level)}
-          </p>
-        </article>
-        <article className="rounded-card border border-line bg-white p-5 shadow-card">
-          <p className="font-semibold text-ink">Observation</p>
-          <p className="mt-2 text-lg font-bold text-ink">
-            {formatDate(customer.snapshot_date)}
-          </p>
-          <p className="mt-1 text-sm text-ink-soft">
-            Modèle : {customer.model_version || "—"}
-          </p>
-        </article>
-      </section>
-
-      <RetentionPanel
-        customerId={customer.customer_id}
-        retentionStatus={customer.retention_status}
-        ownerUserId={customer.owner_user_id}
-        suggestedActions={customer.suggested_actions}
-      />
-
-      <section className="rounded-card border border-line bg-white p-6 shadow-card">
-        <h2 className="text-xl font-semibold text-ink">
-          Principales raisons du risque
-        </h2>
-        {customer.top_reasons.length > 0 ? (
-          <ul className="mt-4 space-y-3">
-            {customer.top_reasons.map((reason, index) => (
-              <li
-                key={`${reason.feature}-${index}`}
-                className="rounded-xl bg-brand-50 px-4 py-3"
-              >
-                <p className="font-medium text-ink">{reason.message}</p>
-                <p className="mt-1 text-xs text-ink">
-                  {featureLabel(reason.feature)} · contribution{" "}
-                  {reason.impact > 0 ? "+" : ""}
-                  {reason.impact.toFixed(2)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-3 text-ink-soft">
-            Aucune raison détaillée disponible pour ce client.
-          </p>
-        )}
-      </section>
-
-      <section className="rounded-card border border-line bg-white p-6 shadow-card">
-        <h2 className="text-xl font-semibold text-ink">
-          Données de l’observation
-        </h2>
-        <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {OBSERVATION_KEYS.map((key) => (
-            <div
-              key={key}
-              className="rounded-xl border border-line px-4 py-3"
-            >
-              <dt className="text-sm text-ink">{featureLabel(key)}</dt>
-              <dd className="mt-1 text-lg font-semibold text-ink">
-                {formatMetric(key, customer.observation[key])}
-              </dd>
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center lg:shrink-0">
+          <div className="flex items-end gap-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft">
+                Score de risque
+              </p>
+              <p className="mt-1 font-display text-5xl font-semibold leading-none tracking-display text-ink">
+                {formatScore(customer.score)}
+              </p>
             </div>
-          ))}
-        </dl>
-      </section>
+            <div className="pb-1 text-sm">
+              {lastDelta !== null ? (
+                <p
+                  className={`font-semibold ${
+                    lastDelta > 0 ? "text-red-700" : lastDelta < 0 ? "text-emerald-700" : "text-ink-soft"
+                  }`}
+                >
+                  {lastDelta > 0 ? "↑ " : lastDelta < 0 ? "↓ " : ""}
+                  {formatDelta(lastDelta)}
+                </p>
+              ) : null}
+              <p className="text-ink-soft">au {formatDate(customer.snapshot_date)}</p>
+            </div>
+          </div>
 
-      <CustomerHistory customerId={customer.customer_id} />
+          {writable ? (
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={() => setActionOpen(true)}>Ajouter une action</Button>
+              <ButtonLink
+                href={`/dashboard/simulator?customer=${customer.customer_id}`}
+                variant="secondary"
+              >
+                Simuler un scénario
+              </ButtonLink>
+            </div>
+          ) : null}
+        </div>
+      </Card>
 
-      {canWrite(user?.role) && (
-        <ScoreSimulator
-          customerId={customer.customer_id}
-          observation={customer.observation}
-        />
-      )}
+      {/* 2. Pourquoi ce risque ? */}
+      <Card className="p-0 sm:p-0" padded={false}>
+        <div className="p-5 sm:p-7">
+          <Eyebrow>Explication du score</Eyebrow>
+          <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">
+            Pourquoi ce risque ?
+          </h2>
 
-      <section className="rounded-card border border-line bg-white p-6 shadow-card">
-        <h2 className="text-xl font-semibold text-ink">
-          Contribution de chaque variable
-        </h2>
-        <p className="mt-1 text-sm text-ink-soft">
-          Une contribution positive augmente le risque, une contribution
-          négative le diminue.
-        </p>
+          {reasons.length > 0 ? (
+            <ol className="mt-5 grid gap-3 md:grid-cols-3">
+              {reasons.map((reason, index) => {
+                const increases = reason.impact > 0;
+                const value = observation[reason.feature];
+                return (
+                  <li
+                    key={`${reason.feature}-${index}`}
+                    className="flex flex-col rounded-xl border border-line bg-cream/60 p-4"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white font-display text-sm font-semibold text-ink ring-1 ring-line">
+                        {index + 1}
+                      </span>
+                      <span
+                        className={`text-xs font-semibold ${increases ? "text-red-700" : "text-emerald-700"}`}
+                      >
+                        {increases ? "↑ augmente le risque" : "↓ réduit le risque"}
+                      </span>
+                    </div>
+                    <p className="mt-3 font-semibold text-ink">{featureLabel(reason.feature)}</p>
+                    {typeof value === "number" ? (
+                      <p className="text-sm text-ink-soft">{formatMetric(reason.feature, value)}</p>
+                    ) : null}
+                    <p className="mt-2 text-sm leading-6 text-ink">{reason.message}</p>
+                    <span className="mt-auto block pt-4" aria-hidden="true">
+                      <span className="block h-1.5 rounded-full bg-white ring-1 ring-line">
+                        <span
+                          className={`block h-full rounded-full ${increases ? "bg-red-500" : "bg-emerald-500"}`}
+                          style={{ width: `${Math.round((Math.abs(reason.impact) / maxReason) * 100)}%` }}
+                        />
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <p className="mt-4 text-sm text-ink-soft">
+              Aucune raison détaillée disponible pour ce client.
+            </p>
+          )}
+        </div>
 
         {shapEntries.length > 0 ? (
-          <ul className="mt-4 space-y-3">
-            {shapEntries.map(([feature, impact]) => {
-              const width = Math.round(
-                (Math.abs(impact) / maxImpact) * 100,
-              );
-              const positive = impact >= 0;
+          <div className="border-t border-line">
+            <Disclosure
+              title={`Voir les ${shapEntries.length} variables du modèle`}
+              meta="Une contribution positive augmente le risque, une négative le réduit."
+            >
+              <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">
+                {shapEntries.map(([feature, impact]) => {
+                  const width = Math.round((Math.abs(impact) / maxImpact) * 100);
+                  const positive = impact >= 0;
+                  return (
+                    <li key={feature}>
+                      <div className="flex items-center justify-between gap-3 text-sm text-ink">
+                        <span className="font-medium">{featureLabel(feature)}</span>
+                        <span className="font-semibold tabular-nums">
+                          {impact > 0 ? "+" : ""}
+                          {impact.toFixed(3)}
+                        </span>
+                      </div>
+                      <div
+                        className="mt-1 h-1.5 overflow-hidden rounded-full bg-cream-deep"
+                        role="img"
+                        aria-label={`${featureLabel(feature)} : contribution ${impact.toFixed(3)}`}
+                      >
+                        <div
+                          className={`h-full rounded-full ${positive ? "bg-red-500" : "bg-emerald-500"}`}
+                          style={{ width: `${width}%` }}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Disclosure>
+          </div>
+        ) : null}
+      </Card>
 
-              return (
-                <li key={feature}>
-                  <div className="flex items-center justify-between gap-3 text-sm text-ink">
-                    <span className="font-medium">
-                      {featureLabel(feature)}
-                    </span>
-                    <span className="font-semibold">
-                      {impact > 0 ? "+" : ""}
-                      {impact.toFixed(3)}
-                    </span>
-                  </div>
-                  <div
-                    className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"
-                    role="img"
-                    aria-label={`${featureLabel(feature)} : contribution ${impact.toFixed(3)}`}
-                  >
-                    <div
-                      className={`h-full rounded-full ${
-                        positive ? "bg-red-500" : "bg-emerald-600"
-                      }`}
-                      style={{ width: `${width}%` }}
-                    />
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className="mt-3 text-ink-soft">
-            Aucune valeur SHAP enregistrée pour cette prédiction.
-          </p>
-        )}
-      </section>
+      {/* 3. Agir + tendance */}
+      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <Card>
+          <Eyebrow>Rétention</Eyebrow>
+          <h2 className="mt-1 text-xl font-semibold text-ink">Actions recommandées</h2>
+          <div className="mt-4">
+            <SuggestedActions retention={retention} suggestions={customer.suggested_actions} />
+          </div>
+          <div className="mt-6 border-t border-line pt-5">
+            <RetentionFollowUp retention={retention} />
+          </div>
+          {retention.error && !actionOpen ? (
+            <p role="alert" className="mt-4 text-sm text-red-800">
+              {retention.error}
+            </p>
+          ) : null}
+        </Card>
+
+        <Card>
+          <Eyebrow>Tendance</Eyebrow>
+          <h2 className="mt-1 text-xl font-semibold text-ink">Évolution du score</h2>
+          <div className="mt-4">
+            {history.loading ? (
+              <Skeleton className="h-40 w-full" />
+            ) : history.error ? (
+              <p role="alert" className="text-sm text-red-800">
+                {history.error}
+              </p>
+            ) : history.items.length === 0 ? (
+              <p className="text-sm text-ink-soft">Aucune prédiction enregistrée.</p>
+            ) : (
+              <>
+                <ScoreCurve items={history.items} />
+                <p className="mt-2 text-xs text-ink-soft">
+                  {history.items.length} observation{history.items.length > 1 ? "s" : ""}
+                </p>
+              </>
+            )}
+          </div>
+        </Card>
+      </div>
+
+      {/* 4. Détails à la demande */}
+      <Card padded={false} className="overflow-hidden">
+        <Disclosure
+          title="Journal des actions"
+          meta={
+            retention.loading
+              ? undefined
+              : `${retention.actions.length} action${retention.actions.length > 1 ? "s" : ""}${
+                  openActions ? ` · ${openActions} en cours` : ""
+                }`
+          }
+        >
+          <ActionJournal retention={retention} />
+        </Disclosure>
+        <Disclosure title="Données de l’observation" meta={`au ${formatDate(customer.snapshot_date)}`}>
+          <dl className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {OBSERVATION_KEYS.map((key) => (
+              <div key={key} className="bg-white px-4 py-3">
+                <dt className="text-xs text-ink-soft">{featureLabel(key)}</dt>
+                <dd className="mt-0.5 font-semibold text-ink">
+                  {formatMetric(key, customer.observation[key])}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs text-ink-soft">Modèle : {customer.model_version || "—"}</p>
+        </Disclosure>
+        <Disclosure
+          title="Historique complet"
+          meta={history.loading ? undefined : `${history.items.length} prédiction${history.items.length > 1 ? "s" : ""}`}
+        >
+          <HistoryTable items={history.items} />
+        </Disclosure>
+      </Card>
+
+      {writable ? (
+        <NewActionDialog
+          retention={retention}
+          open={actionOpen}
+          onClose={() => {
+            setActionOpen(false);
+            retention.setError(null);
+          }}
+        />
+      ) : null}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { BrandMark } from "./brand-mark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/features/auth/context/auth-context";
-import { canManageSettings } from "@/features/auth/permissions";
+import { canManageSettings, canWrite } from "@/features/auth/permissions";
 import { SidebarFooter } from "./sidebar-footer";
 
 type NavItem = {
@@ -12,6 +12,7 @@ type NavItem = {
   label: string;
   icon: string;
   adminOnly?: boolean;
+  writerOnly?: boolean;
 };
 
 const navItems: NavItem[] = [
@@ -21,6 +22,12 @@ const navItems: NavItem[] = [
     href: "/dashboard/actions",
     label: "Actions",
     icon: "/icons/action.png",
+  },
+  {
+    href: "/dashboard/simulator",
+    label: "Simulateur",
+    icon: "/icons/simulateur.svg",
+    writerOnly: true,
   },
   {
     href: "/dashboard/imports",
@@ -72,7 +79,9 @@ export function DashboardNav({
   const pathname = usePathname();
   const { user } = useAuth();
   const visibleItems = navItems.filter(
-    (item) => !item.adminOnly || canManageSettings(user?.role),
+    (item) =>
+      (!item.adminOnly || canManageSettings(user?.role)) &&
+      (!item.writerOnly || canWrite(user?.role)),
   );
 
   return (

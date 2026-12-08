@@ -4,20 +4,13 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #e2b8a6;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #d6bebe;
-    --foreground: #ededed;
-  }
+  --foreground: #0a0a0a;
+  color-scheme: light;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 @layer utilities {

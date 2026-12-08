@@ -70,7 +70,7 @@ export function CustomerList() {
       void loadCustomers();
     } else if (!authLoading && !token) {
       setLoading(false);
-      setError("Connecte-toi pour consulter les clients.");
+      setError("Connectez-vous pour consulter les clients.");
     }
   }, [authLoading, token, loadCustomers]);
 

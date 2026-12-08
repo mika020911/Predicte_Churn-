@@ -24,7 +24,7 @@ export function ImportDetails() {
       const importId = Number(params.id);
 
       if (!token) {
-        setError("Connecte-toi pour consulter ce rapport.");
+        setError("Connectez-vous pour consulter ce rapport.");
         setLoading(false);
         return;
       }

@@ -38,7 +38,7 @@ export function ForgotPasswordForm() {
         </h1>
 
         <p className="text-black">
-          Saisis l’adresse email associée à ton compte. Si un compte existe,
+          Saisissez l’adresse email associée à votre compte. Si un compte existe,
           un lien de réinitialisation sera envoyé.
         </p>
 

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { BrandMark } from "@/shared/layout/brand-mark";
 import { useAuth } from "@/features/auth/context/auth-context";
 import {
   PASSWORD_HELP,
@@ -63,11 +64,10 @@ export function RegisterForm() {
           <div className="absolute inset-0 bg-blue-950/45" />
 
           <div className="relative z-10 flex h-full flex-col justify-between p-10 xl:p-14">
-            <img
-              src="/images/CHurnSight.gif"
-              alt="ChurnSight"
-              className="h-20 w-20 rounded-2xl bg-white object-contain p-2"
-            />
+            <div className="flex items-center gap-3">
+              <BrandMark className="h-12 w-12 ring-4 ring-white/20 rounded-[11px]" />
+              <span className="text-xl font-bold text-white">ChurnSight</span>
+            </div>
 
             <div className="max-w-lg text-white">
               <p className="mb-4 inline-flex rounded-full border border-white/50 px-4 py-2 text-sm font-semibold">
@@ -94,11 +94,7 @@ export function RegisterForm() {
         <section className="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-12 xl:px-16">
           <div className="w-full max-w-md">
             <div className="mb-8 flex items-center gap-3 lg:hidden">
-              <img
-                src="/images/CHurnSight.gif"
-                alt="ChurnSight"
-                className="h-14 w-14 rounded-xl border border-blue-100 object-contain"
-              />
+              <BrandMark className="h-11 w-11" />
               <span className="text-xl font-bold text-black">ChurnSight</span>
             </div>
 

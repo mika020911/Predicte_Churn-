@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/features/auth/context/auth-context";
 import { DashboardNav } from "./dashboard-nav";
 
@@ -10,15 +10,25 @@ const pageTitles: Array<{ prefix: string; title: string }> = [
   { prefix: "/dashboard/imports/history", title: "Historique des imports" },
   { prefix: "/dashboard/imports", title: "Import de fichiers" },
   { prefix: "/dashboard/settings", title: "Paramètres" },
+  { prefix: "/dashboard/actions", title: "Actions de rétention" },
+  { prefix: "/dashboard/team", title: "Équipe" },
   { prefix: "/dashboard", title: "Vue d’ensemble" },
 ];
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { logout } = useAuth();
+  const router = useRouter();
+  const { token, loading, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [transitionsReady, setTransitionsReady] = useState(false);
+
+  // Garde d'authentification : sans session valide, retour à la connexion.
+  useEffect(() => {
+    if (!loading && !token) {
+      router.replace("/auth/login");
+    }
+  }, [loading, token, router]);
 
   useEffect(() => {
     try {
@@ -111,7 +121,23 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           </button>
         </header>
 
-        <main className="mx-auto max-w-[1500px] p-4 sm:p-8">{children}</main>
+        <main className="mx-auto max-w-[1500px] p-4 sm:p-8">
+          {loading || !token ? (
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-sm text-blue-900"
+            >
+              <span
+                aria-hidden="true"
+                className="h-8 w-8 animate-spin rounded-full border-2 border-blue-200 border-t-blue-700 motion-reduce:animate-none"
+              />
+              {loading ? "Chargement de votre espace…" : "Redirection vers la connexion…"}
+            </div>
+          ) : (
+            children
+          )}
+        </main>
       </div>
     </div>
   );

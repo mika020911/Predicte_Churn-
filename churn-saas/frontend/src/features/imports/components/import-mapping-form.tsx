@@ -42,7 +42,7 @@ export function ImportMappingForm() {
     setError(null);
 
     if (!token) {
-      setError("Connecte-toi pour télécharger le modèle.");
+      setError("Connectez-vous pour télécharger le modèle.");
       return;
     }
 
@@ -66,12 +66,12 @@ export function ImportMappingForm() {
     setBatch(null);
 
     if (!token) {
-      setError("Connecte-toi pour importer un fichier.");
+      setError("Connectez-vous pour importer un fichier.");
       return;
     }
 
     if (!file) {
-      setError("Sélectionne un fichier CSV ou Excel.");
+      setError("Sélectionnez un fichier CSV ou Excel.");
       return;
     }
 
@@ -171,7 +171,7 @@ export function ImportMappingForm() {
     }
 
     if (mapping.plan && planOrder.length === 0) {
-      problems.push("Classe tes plans du moins cher au plus cher.");
+      problems.push("Classez vos plans du moins cher au plus cher.");
     }
 
     return problems;
@@ -182,7 +182,7 @@ export function ImportMappingForm() {
     setBatch(null);
 
     if (!token || !file || !preview) {
-      setError("Sélectionne un fichier et prévisualise-le avant l’import.");
+      setError("Sélectionnez un fichier et prévisualisez-le avant l’import.");
       return;
     }
 
@@ -289,7 +289,7 @@ export function ImportMappingForm() {
                   Classement des plans
                 </h3>
                 <p className="mt-1 text-black">
-                  Classe les plans du moins cher (en haut) au plus cher (en
+                  Classez les plans du moins cher (en haut) au plus cher (en
                   bas). Le modèle utilise ce rang, jamais le nom du plan.
                 </p>
               </div>

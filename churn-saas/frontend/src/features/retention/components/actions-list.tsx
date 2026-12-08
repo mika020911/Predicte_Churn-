@@ -68,7 +68,7 @@ export function ActionsList() {
     if (authLoading) return;
     if (!token) {
       setLoading(false);
-      setError("Connecte-toi pour consulter les actions.");
+      setError("Connectez-vous pour consulter les actions.");
       return;
     }
     void loadActions();

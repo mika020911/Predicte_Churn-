@@ -62,7 +62,7 @@ export function IntegrationsPanel() {
     if (authLoading || !allowed) return;
 
     if (!token) {
-      setError("Connecte-toi pour gérer les intégrations.");
+      setError("Connectez-vous pour gérer les intégrations.");
       setLoading(false);
       return;
     }
@@ -101,7 +101,7 @@ export function IntegrationsPanel() {
 
   async function handleRotate() {
     if (!token) {
-      setError("Connecte-toi pour générer une clé API.");
+      setError("Connectez-vous pour générer une clé API.");
       return;
     }
 
@@ -137,7 +137,7 @@ export function IntegrationsPanel() {
       await navigator.clipboard.writeText(value);
       setCopied(target);
     } catch {
-      setCopyError("Copie impossible : sélectionne le texte manuellement.");
+      setCopyError("Copie impossible : sélectionnez le texte manuellement.");
     }
   }
 
@@ -146,8 +146,8 @@ export function IntegrationsPanel() {
       <div className="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
         <h2 className="text-xl font-bold text-black">Intégrations</h2>
         <p className="mt-1 text-sm text-black">
-          Envoie des observations directement depuis tes outils via l’API
-          d’ingestion, authentifiée par une clé propre à ton organisation.
+          Envoyez des observations directement depuis vos outils via l’API
+          d’ingestion, authentifiée par une clé propre à votre organisation.
         </p>
 
         {error && (

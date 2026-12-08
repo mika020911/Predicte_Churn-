@@ -23,8 +23,8 @@ export default function DashboardPage() {
             Bonjour{firstName ? ` ${firstName}` : ""}
           </h2>
           <p className="mt-3 max-w-2xl leading-7 text-white">
-            Suis l’activité de ton organisation, importe des données et
-            consulte les clients qui nécessitent ton attention.
+            Suivez l’activité de votre organisation, importez des données et
+            consultez les clients qui nécessitent votre attention.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">

@@ -27,7 +27,7 @@ export function ImportHistory() {
 
     async function loadHistory() {
       if (!token) {
-        setError("Connecte-toi pour consulter l’historique.");
+        setError("Connectez-vous pour consulter l’historique.");
         setLoading(false);
         return;
       }
@@ -62,7 +62,7 @@ export function ImportHistory() {
           Historique des imports
         </h1>
         <p className="mt-2 text-black">
-          Consulte les fichiers importés et leurs rapports.
+          Consultez les fichiers importés et leurs rapports.
         </p>
       </header>
 

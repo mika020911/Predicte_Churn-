@@ -85,7 +85,7 @@ export function TeamManagement() {
     if (authLoading) return;
     if (!token) {
       setLoading(false);
-      setError("Connecte-toi pour gérer l’équipe.");
+      setError("Connectez-vous pour gérer l’équipe.");
       return;
     }
     if (!allowed) {
@@ -194,7 +194,7 @@ export function TeamManagement() {
       await navigator.clipboard.writeText(createdInvitation.invite_url);
       setCopied(true);
     } catch {
-      setInviteError("Copie impossible : sélectionne le lien manuellement.");
+      setInviteError("Copie impossible : sélectionnez le lien manuellement.");
     }
   }
 
@@ -439,7 +439,7 @@ export function TeamManagement() {
                     : "Email non envoyé : copiez le lien ci-dessous"}
                 </p>
                 <p className="text-xs text-orange-900">
-                  Ce lien ne sera plus affiché : copie-le maintenant.
+                  Ce lien ne sera plus affiché : copiez-le maintenant.
                 </p>
                 {createdInvitation.invite_url && (
                   <>

@@ -8,3 +8,5 @@ export { PageHeader } from "./page-header";
 export { Skeleton } from "./skeleton";
 export { Input, Label, Select, fieldClasses } from "./field";
 export { Alert } from "./alert";
+export { Dialog } from "./dialog";
+export { Disclosure } from "./disclosure";

@@ -13,6 +13,7 @@ const pageTitles: Array<{ prefix: string; title: string }> = [
   { prefix: "/dashboard/settings", title: "Paramètres" },
   { prefix: "/dashboard/actions", title: "Actions de rétention" },
   { prefix: "/dashboard/team", title: "Équipe" },
+  { prefix: "/dashboard/simulator", title: "Simulateur" },
   { prefix: "/dashboard", title: "Vue d’ensemble" },
 ];
 

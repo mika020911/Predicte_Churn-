@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "./cn";
 
 type CardProps = HTMLAttributes<HTMLElement> & {
-  as?: "section" | "article" | "div";
+  as?: "section" | "article" | "div" | "header";
   padded?: boolean;
 };
 

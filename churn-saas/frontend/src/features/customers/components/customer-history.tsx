@@ -12,7 +12,7 @@ function formatDate(value: string): string {
   });
 }
 
-function formatDelta(delta: number | null): string {
+export function formatDelta(delta: number | null): string {
   if (delta === null) return "—";
   const points = Math.round(delta * 100);
   if (points === 0) return "0 point";
@@ -23,7 +23,7 @@ const CHART_WIDTH = 640;
 const CHART_HEIGHT = 180;
 const PADDING = 28;
 
-function ScoreCurve({ items }: { items: CustomerHistoryItem[] }) {
+export function ScoreCurve({ items }: { items: CustomerHistoryItem[] }) {
   const innerWidth = CHART_WIDTH - PADDING * 2;
   const innerHeight = CHART_HEIGHT - PADDING * 2;
 
@@ -88,7 +88,8 @@ function ScoreCurve({ items }: { items: CustomerHistoryItem[] }) {
   );
 }
 
-export function CustomerHistory({ customerId }: { customerId: number }) {
+/** Charge l’historique des prédictions d’un client (de la plus ancienne à la plus récente). */
+export function useCustomerHistory(customerId: number) {
   const { token } = useAuth();
 
   const [items, setItems] = useState<CustomerHistoryItem[]>([]);
@@ -121,66 +122,47 @@ export function CustomerHistory({ customerId }: { customerId: number }) {
     };
   }, [token, customerId]);
 
+  return { items, loading, error };
+}
+
+/** Tableau détaillé de l’historique des scores. */
+export function HistoryTable({ items }: { items: CustomerHistoryItem[] }) {
+  if (items.length === 0) {
+    return <p className="text-sm text-ink-soft">Aucune prédiction enregistrée.</p>;
+  }
+
   return (
-    <section className="space-y-4 rounded-card border border-line bg-white p-6 shadow-card">
-      <div>
-        <h2 className="text-xl font-semibold text-ink">Historique du client</h2>
-        <p className="mt-1 text-sm text-ink-soft">
-          Évolution des scores calculés, de la plus ancienne à la plus récente
-          observation.
-        </p>
-      </div>
-
-      {error && (
-        <p role="alert" className="text-sm text-red-900">
-          {error}
-        </p>
-      )}
-
-      {loading ? (
-        <p className="text-ink-soft">Chargement de l’historique…</p>
-      ) : items.length === 0 ? (
-        <p className="text-ink-soft">Aucune prédiction enregistrée.</p>
-      ) : (
-        <>
-          <ScoreCurve items={items} />
-
-          <div className="overflow-x-auto rounded-xl border border-line">
-            <table className="min-w-full divide-y divide-line text-left text-sm">
-              <thead className="bg-brand-50 text-ink">
-                <tr>
-                  <th className="px-4 py-3">Observation</th>
-                  <th className="px-4 py-3">Score</th>
-                  <th className="px-4 py-3">Zone</th>
-                  <th className="px-4 py-3">Écart</th>
-                  <th className="px-4 py-3">Modèle</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line text-ink">
-                {items.map((item) => (
-                  <tr key={item.prediction_id}>
-                    <td className="px-4 py-3">{formatDate(item.snapshot_date)}</td>
-                    <td className="px-4 py-3 font-semibold">
-                      {formatScore(item.score)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span
-                        className={`inline-block rounded-full px-2.5 py-1 text-xs font-semibold ${zoneBadgeClass(
-                          item.risk_level,
-                        )}`}
-                      >
-                        {zoneLabel(item.risk_level)}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">{formatDelta(item.delta)}</td>
-                    <td className="px-4 py-3">{item.model_version || "—"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
-      )}
-    </section>
+    <div className="overflow-x-auto rounded-xl border border-line">
+      <table className="min-w-full divide-y divide-line text-left text-sm">
+        <thead className="bg-cream text-ink-soft">
+          <tr>
+            <th className="whitespace-nowrap px-4 py-3 font-semibold">Observation</th>
+            <th className="whitespace-nowrap px-4 py-3 font-semibold">Score</th>
+            <th className="whitespace-nowrap px-4 py-3 font-semibold">Zone</th>
+            <th className="whitespace-nowrap px-4 py-3 font-semibold">Écart</th>
+            <th className="whitespace-nowrap px-4 py-3 font-semibold">Modèle</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-line text-ink">
+          {[...items].reverse().map((item) => (
+            <tr key={item.prediction_id}>
+              <td className="whitespace-nowrap px-4 py-3">{formatDate(item.snapshot_date)}</td>
+              <td className="whitespace-nowrap px-4 py-3 font-semibold">{formatScore(item.score)}</td>
+              <td className="whitespace-nowrap px-4 py-3">
+                <span
+                  className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${zoneBadgeClass(
+                    item.risk_level,
+                  )}`}
+                >
+                  {zoneLabel(item.risk_level)}
+                </span>
+              </td>
+              <td className="whitespace-nowrap px-4 py-3">{formatDelta(item.delta)}</td>
+              <td className="whitespace-nowrap px-4 py-3 text-ink-soft">{item.model_version || "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

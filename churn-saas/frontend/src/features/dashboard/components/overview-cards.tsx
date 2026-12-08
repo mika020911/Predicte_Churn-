@@ -27,7 +27,7 @@ export function OverviewCards({ summary, overdue, todo }: OverviewCardsProps) {
       label: "Clients évalués",
       value: total,
       detail: "Avec une prédiction active",
-      dot: "bg-blue-100",
+      dot: "bg-brand-600",
       block: summary,
     },
     {
@@ -35,21 +35,21 @@ export function OverviewCards({ summary, overdue, todo }: OverviewCardsProps) {
       value: high,
       detail:
         total > 0 ? `${highPercent} % des clients` : "Aucun client évalué",
-      dot: "bg-red-100",
+      dot: "bg-red-500",
       block: summary,
     },
     {
       label: "Actions en retard",
       value: overdue.data?.length ?? 0,
       detail: "Échéances dépassées",
-      dot: "bg-violet-100",
+      dot: "bg-amber-500",
       block: overdue,
     },
     {
       label: "Actions à faire",
       value: todo.data?.length ?? 0,
       detail: "Statut « à faire »",
-      dot: "bg-blue-200",
+      dot: "bg-ink-soft",
       block: todo,
     },
   ];
@@ -57,37 +57,36 @@ export function OverviewCards({ summary, overdue, todo }: OverviewCardsProps) {
   return (
     <section aria-label="Indicateurs principaux">
       <div className="mb-4">
-        <p className="font-semibold text-blue-900">Vue d’ensemble</p>
-        <h2 className="mt-1 text-2xl font-bold text-black">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Vue d’ensemble</p>
+        <h2 className="mt-1 text-2xl font-semibold text-ink">
           Activité de votre organisation
         </h2>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line shadow-card grid-cols-2 xl:grid-cols-4">
         {cards.map((card, index) => (
           <article
             key={card.label}
-            className={`rounded-2xl border border-blue-100 bg-white p-5 shadow-sm ${styles.card}`}
+            className={`relative bg-white p-4 sm:p-6 ${styles.card}`}
             style={{ animationDelay: `${index * DELAY_STEP}ms` }}
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-semibold text-black">{card.label}</p>
-                <p className="mt-2 text-sm text-black">{card.detail}</p>
-              </div>
+            <p className="flex items-center gap-2 text-sm font-medium text-ink-soft">
               <span
                 aria-hidden="true"
-                className={`h-3 w-3 shrink-0 rounded-full ${card.dot}`}
+                className={`h-2 w-2 shrink-0 rounded-full ${card.dot}`}
               />
-            </div>
+              {card.label}
+            </p>
 
             {card.block.loading ? (
-              <div className="mt-6 h-10 w-24 animate-pulse rounded-lg bg-blue-50" />
+              <div className="mt-4 h-11 w-24 animate-pulse rounded-lg bg-cream-deep" />
             ) : (
-              <p className="mt-6 text-4xl font-bold text-black">
+              <p className="mt-4 font-display text-4xl sm:text-[2.75rem] font-semibold leading-none tracking-display text-ink">
                 {card.block.error ? "—" : card.value}
               </p>
             )}
+
+            <p className="mt-3 text-sm text-ink-soft">{card.detail}</p>
 
             {card.block.error && !card.block.loading && (
               <p className="mt-2 text-sm font-medium text-red-700">

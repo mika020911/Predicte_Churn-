@@ -52,12 +52,12 @@ export function Brand({ size = "xl", reveal = false }: BrandProps) {
     >
       <BrandMark className={markClasses[size]} />
       <span className={`font-bold tracking-tight ${sizeClasses[size]}`}>
-        <span className="text-black">
+        <span className="text-ink">
           <Word delay={0} reveal={reveal}>
             Churn
           </Word>
         </span>
-        <span className="text-blue-800">
+        <span className="text-brand-800">
           <Word delay={100} reveal={reveal}>
             Sight
           </Word>

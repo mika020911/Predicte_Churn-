@@ -52,10 +52,10 @@ function ScoreCurve({ items }: { items: CustomerHistoryItem[] }) {
               x2={CHART_WIDTH - PADDING}
               y1={y}
               y2={y}
-              stroke="#dbeafe"
+              className="stroke-brand-100"
               strokeWidth={1}
             />
-            <text x={4} y={y + 4} fontSize={10} fill="#1e3a8a">
+            <text x={4} y={y + 4} fontSize={10} className="fill-brand-900">
               {Math.round(value * 100)} %
             </text>
           </g>
@@ -66,7 +66,7 @@ function ScoreCurve({ items }: { items: CustomerHistoryItem[] }) {
         <polyline
           points={points.map((point) => `${point.x},${point.y}`).join(" ")}
           fill="none"
-          stroke="#1d4ed8"
+          className="stroke-brand-700"
           strokeWidth={2.5}
         />
       )}
@@ -77,7 +77,7 @@ function ScoreCurve({ items }: { items: CustomerHistoryItem[] }) {
           cx={point.x}
           cy={point.y}
           r={4}
-          fill="#1d4ed8"
+          className="fill-brand-700"
         >
           <title>
             {formatDate(point.item.snapshot_date)} : {formatScore(point.item.score)}
@@ -122,10 +122,10 @@ export function CustomerHistory({ customerId }: { customerId: number }) {
   }, [token, customerId]);
 
   return (
-    <section className="space-y-4 rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
+    <section className="space-y-4 rounded-card border border-line bg-white p-6 shadow-card">
       <div>
-        <h2 className="text-xl font-bold text-black">Historique du client</h2>
-        <p className="mt-1 text-sm text-black">
+        <h2 className="text-xl font-semibold text-ink">Historique du client</h2>
+        <p className="mt-1 text-sm text-ink-soft">
           Évolution des scores calculés, de la plus ancienne à la plus récente
           observation.
         </p>
@@ -138,16 +138,16 @@ export function CustomerHistory({ customerId }: { customerId: number }) {
       )}
 
       {loading ? (
-        <p className="text-black">Chargement de l’historique…</p>
+        <p className="text-ink-soft">Chargement de l’historique…</p>
       ) : items.length === 0 ? (
-        <p className="text-black">Aucune prédiction enregistrée.</p>
+        <p className="text-ink-soft">Aucune prédiction enregistrée.</p>
       ) : (
         <>
           <ScoreCurve items={items} />
 
-          <div className="overflow-x-auto rounded-xl border border-blue-100">
-            <table className="min-w-full divide-y divide-blue-100 text-left text-sm">
-              <thead className="bg-blue-50 text-black">
+          <div className="overflow-x-auto rounded-xl border border-line">
+            <table className="min-w-full divide-y divide-line text-left text-sm">
+              <thead className="bg-brand-50 text-ink">
                 <tr>
                   <th className="px-4 py-3">Observation</th>
                   <th className="px-4 py-3">Score</th>
@@ -156,7 +156,7 @@ export function CustomerHistory({ customerId }: { customerId: number }) {
                   <th className="px-4 py-3">Modèle</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-blue-100 text-black">
+              <tbody className="divide-y divide-line text-ink">
                 {items.map((item) => (
                   <tr key={item.prediction_id}>
                     <td className="px-4 py-3">{formatDate(item.snapshot_date)}</td>

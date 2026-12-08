@@ -31,22 +31,22 @@ export function RiskDistribution({ block }: RiskDistributionProps) {
     : "Répartition du risque indisponible.";
 
   return (
-    <section className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
+    <section className="rounded-card border border-line bg-white p-5 shadow-card sm:p-6">
       <div>
-        <p className="font-semibold text-blue-900">Répartition du risque</p>
-        <h2 className="mt-1 text-xl font-bold text-black">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Répartition du risque</p>
+        <h2 className="mt-1 text-xl font-semibold text-ink">
           Niveaux des clients évalués
         </h2>
       </div>
 
       {block.loading ? (
         <div className="mt-6 flex flex-col items-center gap-6 sm:flex-row">
-          <div className="h-40 w-40 animate-pulse rounded-full bg-blue-50" />
+          <div className="h-40 w-40 animate-pulse rounded-full bg-cream-deep" />
           <div className="w-full space-y-3">
             {[0, 1, 2].map((item) => (
               <div
                 key={item}
-                className="h-4 w-full animate-pulse rounded bg-blue-50"
+                className="h-4 w-full animate-pulse rounded bg-cream-deep"
               />
             ))}
           </div>
@@ -54,7 +54,7 @@ export function RiskDistribution({ block }: RiskDistributionProps) {
       ) : block.error ? (
         <p className="mt-4 text-sm font-medium text-red-700">{block.error}</p>
       ) : total === 0 ? (
-        <p className="mt-5 rounded-xl bg-blue-50 p-5 text-sm font-medium text-black">
+        <p className="mt-5 rounded-xl border border-dashed border-line-strong bg-cream p-5 text-sm text-ink-soft">
           Aucun client évalué pour le moment : la répartition apparaîtra après
           un premier import et une prédiction.
         </p>
@@ -71,7 +71,7 @@ export function RiskDistribution({ block }: RiskDistributionProps) {
               cy="80"
               r={RADIUS}
               fill="none"
-              stroke="#dbeafe"
+              className="stroke-brand-100"
               strokeWidth="22"
             />
             {arcs.map((arc) =>
@@ -101,7 +101,7 @@ export function RiskDistribution({ block }: RiskDistributionProps) {
               x="80"
               y="76"
               textAnchor="middle"
-              className="fill-black text-2xl font-bold"
+              className="fill-ink font-display text-2xl font-semibold"
             >
               {total}
             </text>
@@ -109,7 +109,7 @@ export function RiskDistribution({ block }: RiskDistributionProps) {
               x="80"
               y="94"
               textAnchor="middle"
-              className="fill-black text-xs"
+              className="fill-ink-soft text-xs"
             >
               clients
             </text>
@@ -121,7 +121,7 @@ export function RiskDistribution({ block }: RiskDistributionProps) {
                 key={segment.zone}
                 className="flex items-center justify-between gap-3 text-sm"
               >
-                <span className="flex items-center gap-2 font-semibold text-black">
+                <span className="flex items-center gap-2 font-semibold text-ink">
                   <span
                     aria-hidden="true"
                     className="h-3 w-3 rounded-full"
@@ -129,7 +129,7 @@ export function RiskDistribution({ block }: RiskDistributionProps) {
                   />
                   {segment.label}
                 </span>
-                <span className="text-black">
+                <span className="text-ink">
                   <span className="font-bold">{segment.count}</span> client
                   {segment.count > 1 ? "s" : ""} · {segment.percent} %
                 </span>

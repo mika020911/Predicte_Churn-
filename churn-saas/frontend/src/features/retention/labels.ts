@@ -53,8 +53,8 @@ export const ACTION_STATUS_OPTIONS: ActionStatus[] = [
 
 export const ACTION_STATUS_CLASSES: Record<ActionStatus, string> = {
   todo: "bg-slate-200 text-slate-800",
-  in_progress: "bg-blue-100 text-blue-900",
-  done: "bg-green-100 text-green-900",
+  in_progress: "bg-brand-100 text-brand-900",
+  done: "bg-emerald-100 text-emerald-900",
   cancelled: "bg-red-100 text-red-900",
 };
 

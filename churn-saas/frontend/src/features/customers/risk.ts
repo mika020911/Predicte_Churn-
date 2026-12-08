@@ -20,11 +20,23 @@ export function zoneLabel(zone: RiskZone): string {
 export function zoneBadgeClass(zone: RiskZone): string {
   switch (zone) {
     case "low":
-      return "bg-green-100 text-green-800";
+      return "bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-200";
     case "medium":
-      return "bg-orange-100 text-orange-800";
+      return "bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-200";
     case "high":
-      return "bg-red-100 text-red-800";
+      return "bg-red-50 text-red-800 ring-1 ring-inset ring-red-200";
+  }
+}
+
+/** Ton du composant Badge correspondant à une zone de risque. */
+export function zoneTone(zone: RiskZone): "success" | "warning" | "danger" {
+  switch (zone) {
+    case "low":
+      return "success";
+    case "medium":
+      return "warning";
+    case "high":
+      return "danger";
   }
 }
 

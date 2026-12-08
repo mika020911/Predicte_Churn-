@@ -56,12 +56,12 @@ export function ImportHistory() {
   }, [token]);
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 p-6 text-black">
+    <div className="mx-auto max-w-6xl space-y-6 text-ink">
       <header>
-        <h1 className="text-3xl font-bold text-black">
+        <h1 className="font-display text-3xl font-semibold tracking-display text-ink sm:text-[2.5rem] sm:leading-[1.1]">
           Historique des imports
         </h1>
-        <p className="mt-2 text-black">
+        <p className="mt-2 text-ink-soft">
           Consultez les fichiers importés et leurs rapports.
         </p>
       </header>
@@ -75,10 +75,10 @@ export function ImportHistory() {
         </p>
       )}
 
-      <div className="overflow-x-auto rounded-xl border border-slate-300 bg-white">
-        <table className="min-w-full divide-y divide-slate-200">
+      <div className="overflow-x-auto rounded-xl border border-line-strong bg-white">
+        <table className="min-w-full divide-y divide-line">
           <thead className="bg-slate-50">
-            <tr className="text-left text-black">
+            <tr className="text-left text-ink">
               <th className="px-4 py-3">Fichier</th>
               <th className="px-4 py-3">Source</th>
               <th className="px-4 py-3">Date</th>
@@ -90,26 +90,26 @@ export function ImportHistory() {
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-line">
             {loading ? (
               <tr>
-                <td colSpan={8} className="px-4 py-8 text-center text-black">
+                <td colSpan={8} className="px-4 py-8 text-center text-ink">
                   Chargement de l’historique…
                 </td>
               </tr>
             ) : imports.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-4 py-8 text-center text-black">
+                <td colSpan={8} className="px-4 py-8 text-center text-ink">
                   Aucun import pour le moment.
                 </td>
               </tr>
             ) : (
               imports.map((item) => (
-                <tr key={item.import_batch_id} className="text-black">
+                <tr key={item.import_batch_id} className="text-ink">
                   <td className="px-4 py-3 font-medium">{item.filename}</td>
                   <td className="px-4 py-3">
                     {item.source === "api" ? (
-                      <span className="inline-block rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-950">
+                      <span className="inline-block rounded-full bg-brand-100 px-2.5 py-1 text-xs font-semibold text-brand-950">
                         API
                       </span>
                     ) : (
@@ -130,7 +130,7 @@ export function ImportHistory() {
                   <td className="px-4 py-3">
                     <Link
                       href={`/dashboard/imports/${item.import_batch_id}`}
-                      className="font-semibold text-blue-800 underline hover:text-blue-950"
+                      className="font-semibold text-brand-800 underline hover:text-brand-950"
                     >
                       Voir le rapport
                     </Link>
@@ -141,6 +141,6 @@ export function ImportHistory() {
           </tbody>
         </table>
       </div>
-    </main>
+    </div>
   );
 }

@@ -50,9 +50,9 @@ export function WelcomeSplash({ name, onDone }: WelcomeSplashProps) {
         className="pointer-events-none flex flex-col items-center px-6 text-center"
       >
         <Brand size="splash" reveal />
-        <span className="welcome-splash-rule mt-4 h-0.5 w-24 rounded-full bg-blue-700" />
+        <span className="welcome-splash-rule mt-4 h-0.5 w-24 rounded-full bg-brand-700" />
         {name ? (
-          <p className="welcome-splash-welcome mt-5 text-base font-medium text-blue-900">
+          <p className="welcome-splash-welcome mt-5 text-base font-medium text-brand-900">
             Bienvenue, {name}
           </p>
         ) : null}

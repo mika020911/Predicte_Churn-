@@ -82,12 +82,12 @@ export function DashboardNav({
           type="button"
           aria-label="Fermer le menu"
           onClick={onNavigate}
-          className="fixed inset-0 z-40 bg-blue-950/40 lg:hidden"
+          className="fixed inset-0 z-40 bg-ink/40 backdrop-blur-sm lg:hidden"
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[270px] flex-col border-r border-blue-100 bg-white transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[270px] flex-col border-r border-line bg-white transition-transform duration-200 lg:translate-x-0 ${
           collapsed ? "lg:w-20" : "lg:w-[270px]"
         } ${
           transitionsReady
@@ -104,7 +104,7 @@ export function DashboardNav({
               : "Réduire la barre latérale"
           }
           aria-expanded={!collapsed}
-          className="absolute -right-3 top-24 hidden h-7 w-7 items-center justify-center rounded-full border border-blue-200 bg-white shadow-sm hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 lg:flex"
+          className="absolute -right-3 top-[4.75rem] hidden h-7 w-7 items-center justify-center rounded-full border border-line-strong bg-white shadow-card hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 lg:flex"
         >
           <img
             src="/icons/barre.png"
@@ -115,13 +115,13 @@ export function DashboardNav({
         </button>
 
         <div
-          className={`flex h-20 items-center gap-3 border-b border-blue-100 px-6 ${
+          className={`flex h-16 items-center gap-3 border-b border-line px-6 ${
             collapsed ? "lg:justify-center lg:px-0" : ""
           }`}
         >
           <BrandMark className="h-10 w-10" />
           <span
-            className={`text-xl font-bold text-black ${
+            className={`font-display text-lg font-semibold tracking-tight text-ink ${
               collapsed ? "lg:hidden" : ""
             }`}
           >
@@ -129,9 +129,9 @@ export function DashboardNav({
           </span>
         </div>
 
-        <nav aria-label="Navigation principale" className="flex-1 space-y-2 p-4">
+        <nav aria-label="Navigation principale" className="flex-1 space-y-1 p-4">
           <p
-            className={`px-3 pb-2 pt-3 text-xs font-bold uppercase tracking-wider text-blue-900 ${
+            className={`px-3 pb-2 pt-3 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-soft ${
               collapsed ? "lg:sr-only" : ""
             }`}
           >
@@ -140,7 +140,7 @@ export function DashboardNav({
           {collapsed && (
             <div
               aria-hidden="true"
-              className="mx-3 mb-2 hidden border-t border-blue-100 lg:block"
+              className="mx-3 mb-2 hidden border-t border-line lg:block"
             />
           )}
 
@@ -153,17 +153,17 @@ export function DashboardNav({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 onClick={onNavigate}
-                className={`group relative flex items-center gap-3 rounded-xl py-3 font-semibold transition ${
+                className={`group relative flex items-center gap-3 rounded-xl py-2.5 text-[0.9375rem] font-medium transition-colors ${
                   active
-                    ? "bg-blue-100 text-black"
-                    : "text-black hover:bg-blue-50"
+                    ? "bg-brand-50 font-semibold text-brand-800"
+                    : "text-ink-soft hover:bg-cream hover:text-ink"
                 } ${collapsed ? "px-3 lg:justify-center lg:px-0" : "px-3"}`}
               >
                 <img
                   src={item.icon}
                   alt=""
                   aria-hidden="true"
-                  className="h-5 w-5 shrink-0 object-contain"
+                  className="h-5 w-5 shrink-0 object-contain opacity-80"
                 />
                 <span className={collapsed ? "lg:sr-only" : ""}>
                   {item.label}
@@ -171,7 +171,7 @@ export function DashboardNav({
                 {active && (
                   <span
                     aria-hidden="true"
-                    className={`ml-auto h-2 w-2 rounded-full bg-blue-800 ${
+                    className={`absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-brand-700 ${
                       collapsed ? "lg:hidden" : ""
                     }`}
                   />
@@ -179,7 +179,7 @@ export function DashboardNav({
                 {collapsed && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-full top-1/2 z-10 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-blue-950 px-3 py-1.5 text-sm font-semibold text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 lg:block"
+                    className="pointer-events-none absolute left-full top-1/2 z-10 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-sm font-semibold text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 lg:block"
                   >
                     {item.label}
                   </span>

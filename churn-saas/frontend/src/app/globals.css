@@ -3,14 +3,57 @@
 @tailwind utilities;
 
 :root {
+  /* Teinte de marque (canaux RGB) : bleu ChurnSight. */
+  --brand-50: 240 245 255;
+  --brand-100: 222 233 255;
+  --brand-200: 193 213 254;
+  --brand-300: 148 182 252;
+  --brand-400: 96 140 247;
+  --brand-500: 58 104 240;
+  --brand-600: 36 80 226;
+  --brand-700: 28 64 200;
+  --brand-800: 27 53 160;
+  --brand-900: 26 45 120;
+  --brand-950: 16 27 74;
+
+  /* Encre (bandes sombres, texte fort), crème (fonds), lignes, accent. */
+  --ink: 10 20 44;
+  --ink-soft: 63 72 94;
+  --cream: 250 248 243;
+  --cream-deep: 243 239 228;
+  --line: 228 230 236;
+  --line-strong: 203 208 220;
+  --accent: 190 233 255;
+
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: rgb(var(--ink));
   color-scheme: light;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), var(--font-sans), ui-sans-serif, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: rgb(var(--brand-200));
+    color: rgb(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand-600));
+    outline-offset: 2px;
+  }
 }
 
 @layer utilities {
@@ -105,7 +148,7 @@ body {
     bottom: -0.35rem;
     left: 0;
     height: 1px;
-    background-color: #1e40af;
+    background-color: rgb(var(--brand-700));
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s var(--ease-out);

@@ -6,9 +6,9 @@ import type { ImportBatchSummary } from "@/features/imports/types";
 import type { RiskFactor } from "./types";
 
 const ZONE_COLORS: Record<RiskZone, string> = {
-  low: "#16a34a",
-  medium: "#f97316",
-  high: "#dc2626",
+  low: "#10b981",
+  medium: "#f59e0b",
+  high: "#ef4444",
 };
 
 export interface RiskSegment {

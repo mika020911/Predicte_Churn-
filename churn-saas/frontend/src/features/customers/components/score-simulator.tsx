@@ -150,11 +150,11 @@ export function ScoreSimulator({
   );
 
   return (
-    <section className="space-y-4 rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
+    <section className="space-y-4 rounded-card border border-line bg-white p-6 shadow-card">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-xl font-bold text-black">Simuler un scénario</h2>
-          <p className="mt-1 text-sm text-black">
+          <h2 className="text-xl font-semibold text-ink">Simuler un scénario</h2>
+          <p className="mt-1 text-sm text-ink-soft">
             Modifiez les valeurs : le score est recalculé à la volée. Rien n’est
             enregistré.
           </p>
@@ -162,20 +162,20 @@ export function ScoreSimulator({
         <button
           type="button"
           onClick={reset}
-          className="h-fit rounded-xl border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-900 hover:bg-blue-50"
+          className="h-fit rounded-full border border-line-strong px-4 py-2 text-sm font-semibold text-brand-900 hover:bg-cream transition-colors"
         >
           Réinitialiser
         </button>
       </div>
 
-      <p className="rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-950">
+      <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-950">
         Ce que le modèle prédit, pas une garantie.
       </p>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {NUMERIC_FIELDS.map((field) => (
           <label key={field.key} className="block">
-            <span className="mb-1 block text-sm font-medium text-black">
+            <span className="mb-1 block text-sm font-medium text-ink">
               {field.label}
             </span>
             <input
@@ -185,13 +185,13 @@ export function ScoreSimulator({
               step={field.step}
               value={values[field.key]}
               onChange={(event) => update(field.key, Number(event.target.value))}
-              className="w-full rounded-xl border border-blue-200 px-3 py-2 text-black outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+              className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
             />
           </label>
         ))}
 
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-black">
+          <span className="mb-1 block text-sm font-medium text-ink">
             Type de contrat
           </span>
           <select
@@ -199,7 +199,7 @@ export function ScoreSimulator({
             onChange={(event) =>
               update("contract_type", Number(event.target.value) === 1 ? 1 : 0)
             }
-            className="w-full rounded-xl border border-blue-200 px-3 py-2 text-black outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+            className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
           >
             <option value={0}>Mensuel</option>
             <option value={1}>Annuel</option>
@@ -207,7 +207,7 @@ export function ScoreSimulator({
         </label>
 
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-black">
+          <span className="mb-1 block text-sm font-medium text-ink">
             Gamme du plan
           </span>
           <select
@@ -216,7 +216,7 @@ export function ScoreSimulator({
             onChange={(event) =>
               update("plan_tier_rank", plans[Number(event.target.value)].rank)
             }
-            className="w-full rounded-xl border border-blue-200 px-3 py-2 text-black outline-none disabled:bg-slate-100 focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+            className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink disabled:bg-cream transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
           >
             {plans.length === 0 && <option value="">Non renseigné</option>}
             {plans.length === 1 && (
@@ -232,7 +232,7 @@ export function ScoreSimulator({
             )}
           </select>
           {planDisabled && (
-            <span className="mt-1 block text-xs text-black">
+            <span className="mt-1 block text-xs text-ink">
               Un seul plan (ou aucun) : la gamme n’est pas modifiable.
             </span>
           )}
@@ -249,24 +249,24 @@ export function ScoreSimulator({
       )}
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <article className="rounded-xl border border-blue-100 p-4">
-          <p className="text-sm text-black">Score actuel</p>
-          <p className="mt-1 text-2xl font-bold text-black">
+        <article className="rounded-xl border border-line p-4">
+          <p className="text-sm text-ink-soft">Score actuel</p>
+          <p className="mt-1 text-2xl font-bold text-ink">
             {formatScore(result?.baseline_score ?? 0)}
           </p>
         </article>
-        <article className="rounded-xl border border-blue-100 p-4">
-          <p className="text-sm text-black">Score simulé</p>
-          <p className="mt-1 text-2xl font-bold text-black">
+        <article className="rounded-xl border border-line p-4">
+          <p className="text-sm text-ink-soft">Score simulé</p>
+          <p className="mt-1 text-2xl font-bold text-ink">
             {result ? formatScore(result.simulated_score) : "…"}
           </p>
           {simulating && (
-            <p className="mt-1 text-xs text-blue-900">Calcul en cours…</p>
+            <p className="mt-1 text-xs text-brand-900">Calcul en cours…</p>
           )}
         </article>
-        <article className="rounded-xl border border-blue-100 p-4">
-          <p className="text-sm text-black">Écart</p>
-          <p className="mt-1 text-2xl font-bold text-black">
+        <article className="rounded-xl border border-line p-4">
+          <p className="text-sm text-ink-soft">Écart</p>
+          <p className="mt-1 text-2xl font-bold text-ink">
             {result ? formatDelta(result.delta) : "…"}
           </p>
           {result && (
@@ -283,10 +283,10 @@ export function ScoreSimulator({
 
       {result && result.top_reasons.length > 0 && (
         <div>
-          <h3 className="font-semibold text-black">
+          <h3 className="font-semibold text-ink">
             Principales raisons du score simulé
           </h3>
-          <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-black">
+          <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-ink">
             {result.top_reasons.map((reason, index) => (
               <li key={`${reason.feature}-${index}`}>{reason.message}</li>
             ))}

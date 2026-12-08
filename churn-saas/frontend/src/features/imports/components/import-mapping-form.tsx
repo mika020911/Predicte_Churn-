@@ -210,7 +210,7 @@ export function ImportMappingForm() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 p-6 text-black">
+    <div className="mx-auto max-w-5xl space-y-6 text-ink">
       <FileDropzone
         file={file}
         onFile={handleFile}
@@ -223,19 +223,19 @@ export function ImportMappingForm() {
           type="button"
           onClick={handlePreview}
           disabled={!file || loadingPreview || loadingImport}
-          className="rounded-md bg-blue-700 px-5 py-2 font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-full bg-brand-700 px-5 py-2 font-semibold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
         >
           {loadingPreview ? "Lecture du fichier…" : "Prévisualiser"}
         </button>
       </FileDropzone>
 
       {preview && (
-        <section className="space-y-5 rounded-xl border border-slate-300 bg-white p-6">
+        <section className="space-y-5 rounded-xl border border-line-strong bg-white p-6">
           <div>
-            <h2 className="text-xl font-bold text-black">
+            <h2 className="text-xl font-semibold text-ink">
               Association des colonnes
             </h2>
-            <p className="mt-1 text-black">
+            <p className="mt-1 text-ink-soft">
               Les champs marqués « obligatoire » doivent être associés.
             </p>
           </div>
@@ -245,7 +245,7 @@ export function ImportMappingForm() {
               key={field.field}
               className="grid gap-2 sm:grid-cols-2 sm:items-center"
             >
-              <span className="font-medium text-black">
+              <span className="font-medium text-ink">
                 {field.field}
                 {field.required ? " (obligatoire)" : " (facultatif)"}
               </span>
@@ -255,7 +255,7 @@ export function ImportMappingForm() {
                 onChange={(event) =>
                   updateMapping(field.field, event.target.value)
                 }
-                className="rounded-md border border-slate-400 bg-white px-3 py-2 text-black"
+                className="rounded-md border border-line-strong bg-white px-3 py-2 text-ink"
               >
                 <option value="">— Ne pas associer —</option>
                 {preview.csv_columns.map((column) => (
@@ -268,14 +268,14 @@ export function ImportMappingForm() {
           ))}
 
           {preview.ignored_columns.length > 0 && (
-            <p className="text-black">
+            <p className="text-ink-soft">
               Colonnes non utilisées détectées :{" "}
               {preview.ignored_columns.join(", ")}
             </p>
           )}
 
           {preview.unknown_contract_values.length > 0 && (
-            <p className="rounded-md border border-orange-300 bg-orange-50 p-3 text-orange-950">
+            <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-amber-950">
               Valeurs de contrat non reconnues :{" "}
               {preview.unknown_contract_values.join(", ")}. Elles pourront
               apparaître comme anomalies à l’import.
@@ -283,19 +283,19 @@ export function ImportMappingForm() {
           )}
 
           {mapping.plan && planOrder.length > 0 && (
-            <div className="space-y-3 rounded-md border border-slate-300 p-4">
+            <div className="space-y-3 rounded-md border border-line-strong p-4">
               <div>
-                <h3 className="font-semibold text-black">
+                <h3 className="font-semibold text-ink">
                   Classement des plans
                 </h3>
-                <p className="mt-1 text-black">
+                <p className="mt-1 text-ink-soft">
                   Classez les plans du moins cher (en haut) au plus cher (en
                   bas). Le modèle utilise ce rang, jamais le nom du plan.
                 </p>
               </div>
 
               {preview.unknown_plan_values.length > 0 && (
-                <p className="rounded-md border border-orange-300 bg-orange-50 p-3 text-orange-950">
+                <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-amber-950">
                   Nouveaux plans à placer :{" "}
                   {preview.unknown_plan_values.join(", ")}.
                 </p>
@@ -305,7 +305,7 @@ export function ImportMappingForm() {
                 {planOrder.map((plan, index) => (
                   <li
                     key={plan}
-                    className="flex items-center justify-between gap-3 rounded-md border border-slate-300 bg-white px-3 py-2 text-black"
+                    className="flex items-center justify-between gap-3 rounded-md border border-line-strong bg-white px-3 py-2 text-ink"
                   >
                     <span>
                       {index + 1}. {plan}
@@ -323,7 +323,7 @@ export function ImportMappingForm() {
                         onClick={() => movePlan(index, -1)}
                         disabled={index === 0}
                         aria-label={`Monter le plan ${plan}`}
-                        className="rounded-md border border-slate-400 px-2 py-1 disabled:opacity-40"
+                        className="rounded-md border border-line-strong px-2 py-1 disabled:opacity-40"
                       >
                         ↑
                       </button>
@@ -332,7 +332,7 @@ export function ImportMappingForm() {
                         onClick={() => movePlan(index, 1)}
                         disabled={index === planOrder.length - 1}
                         aria-label={`Descendre le plan ${plan}`}
-                        className="rounded-md border border-slate-400 px-2 py-1 disabled:opacity-40"
+                        className="rounded-md border border-line-strong px-2 py-1 disabled:opacity-40"
                       >
                         ↓
                       </button>
@@ -345,10 +345,10 @@ export function ImportMappingForm() {
 
           {preview.sample_rows.length > 0 && (
             <div>
-              <h3 className="mb-2 font-semibold text-black">
+              <h3 className="mb-2 font-semibold text-ink">
                 Aperçu des premières lignes
               </h3>
-              <pre className="max-h-64 overflow-auto rounded-md border border-slate-300 bg-white p-3 text-sm text-black">
+              <pre className="max-h-64 overflow-auto rounded-md border border-line-strong bg-white p-3 text-sm text-ink">
                 {JSON.stringify(preview.sample_rows, null, 2)}
               </pre>
             </div>
@@ -358,7 +358,7 @@ export function ImportMappingForm() {
             type="button"
             onClick={handleImport}
             disabled={loadingImport || loadingPreview}
-            className="rounded-md bg-green-700 px-5 py-2 font-semibold text-white hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-md bg-emerald-700 px-5 py-2 font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loadingImport ? "Import en cours…" : "Confirmer et importer"}
           </button>
@@ -368,10 +368,10 @@ export function ImportMappingForm() {
       {batch && (
         <section
           aria-live="polite"
-          className="space-y-3 rounded-xl border border-slate-300 bg-white p-6"
+          className="space-y-3 rounded-xl border border-line-strong bg-white p-6"
         >
-          <h2 className="text-xl font-bold text-black">Rapport d’import</h2>
-          <p className="text-black">
+          <h2 className="text-xl font-semibold text-ink">Rapport d’import</h2>
+          <p className="text-ink-soft">
             Statut : {importStatusLabel(batch.status)} — lignes lues : {batch.total_rows} —{" "}
             importées : {batch.imported_rows} — erreurs : {batch.error_rows}
           </p>
@@ -381,7 +381,7 @@ export function ImportMappingForm() {
           )}
 
           {batch.anomaly_report && batch.anomaly_report.length > 0 && (
-            <ul className="list-inside list-disc space-y-1 text-black">
+            <ul className="list-inside list-disc space-y-1 text-ink">
               {batch.anomaly_report.map((anomaly, index) => (
                 <li key={`${anomaly.row_number}-${index}`}>
                   Ligne {anomaly.row_number}
@@ -395,6 +395,6 @@ export function ImportMappingForm() {
           )}
         </section>
       )}
-    </main>
+    </div>
   );
 }

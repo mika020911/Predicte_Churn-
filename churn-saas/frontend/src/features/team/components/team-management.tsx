@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonClasses } from "@/shared/ui";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "@/features/auth/context/auth-context";
 import { canManageTeam } from "@/features/auth/permissions";
@@ -31,9 +32,9 @@ const STATUS_LABELS: Record<InvitationStatus, string> = {
 };
 
 const STATUS_CLASSES: Record<InvitationStatus, string> = {
-  pending: "bg-blue-100 text-blue-900",
-  accepted: "bg-green-100 text-green-900",
-  expired: "bg-orange-100 text-orange-900",
+  pending: "bg-brand-100 text-brand-900",
+  accepted: "bg-emerald-100 text-emerald-900",
+  expired: "bg-amber-100 text-amber-900",
   revoked: "bg-slate-200 text-slate-800",
 };
 
@@ -206,13 +207,13 @@ export function TeamManagement() {
   }
 
   if (authLoading) {
-    return <p className="text-black">Chargement…</p>;
+    return <p className="text-ink-soft">Chargement…</p>;
   }
 
   if (!allowed) {
     return (
-      <section className="rounded-2xl border border-blue-100 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-bold text-black">Équipe</h1>
+      <section className="rounded-card border border-line bg-white p-8 shadow-card">
+        <h1 className="font-display text-3xl font-semibold tracking-display text-ink sm:text-[2.5rem] sm:leading-[1.1]">Équipe</h1>
         <p role="alert" className="mt-3 text-red-900">
           Cette page est réservée aux administrateurs.
         </p>
@@ -228,8 +229,8 @@ export function TeamManagement() {
     <div className="space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-black">Équipe</h1>
-          <p className="mt-1 text-black">
+          <h1 className="font-display text-3xl font-semibold tracking-display text-ink sm:text-[2.5rem] sm:leading-[1.1]">Équipe</h1>
+          <p className="mt-1 text-ink-soft">
             Membres de l’organisation, rôles et invitations en attente.
           </p>
         </div>
@@ -240,7 +241,7 @@ export function TeamManagement() {
             setInviteError(null);
             setModalOpen(true);
           }}
-          className="h-fit rounded-xl bg-blue-900 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-950"
+          className="h-fit rounded-full bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800 transition-colors"
         >
           Inviter un membre
         </button>
@@ -255,14 +256,14 @@ export function TeamManagement() {
         </p>
       )}
 
-      <section className="space-y-3 rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
-        <h2 className="text-xl font-bold text-black">Membres</h2>
+      <section className="space-y-3 rounded-card border border-line bg-white p-6 shadow-card">
+        <h2 className="text-xl font-semibold text-ink">Membres</h2>
         {loading ? (
-          <p className="text-black">Chargement des membres…</p>
+          <p className="text-ink-soft">Chargement des membres…</p>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-blue-100">
-            <table className="min-w-full divide-y divide-blue-100 text-left text-sm">
-              <thead className="bg-blue-50 text-black">
+          <div className="overflow-x-auto rounded-xl border border-line">
+            <table className="min-w-full divide-y divide-line text-left text-sm">
+              <thead className="bg-brand-50 text-ink">
                 <tr>
                   <th className="px-4 py-3">Nom</th>
                   <th className="px-4 py-3">Email</th>
@@ -271,7 +272,7 @@ export function TeamManagement() {
                   <th className="px-4 py-3">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-blue-100 text-black">
+              <tbody className="divide-y divide-line text-ink">
                 {members.map((member) => {
                   const isSelf = member.id === user?.id;
                   return (
@@ -279,7 +280,7 @@ export function TeamManagement() {
                       <td className="px-4 py-3 font-semibold">
                         {member.full_name}
                         {isSelf && (
-                          <span className="ml-2 text-xs font-normal text-blue-900">
+                          <span className="ml-2 text-xs font-normal text-brand-900">
                             (vous)
                           </span>
                         )}
@@ -296,7 +297,7 @@ export function TeamManagement() {
                               event.target.value as Role,
                             )
                           }
-                          className="rounded-md border border-blue-200 px-2 py-1 text-black disabled:opacity-60"
+                          className="rounded-md border border-line-strong px-2 py-1 text-ink disabled:opacity-60"
                         >
                           {ROLE_OPTIONS.map((role) => (
                             <option key={role} value={role}>
@@ -309,7 +310,7 @@ export function TeamManagement() {
                         <span
                           className={`inline-block rounded-full px-2.5 py-1 text-xs font-semibold ${
                             member.is_active
-                              ? "bg-green-100 text-green-900"
+                              ? "bg-emerald-100 text-emerald-900"
                               : "bg-slate-200 text-slate-800"
                           }`}
                         >
@@ -321,7 +322,7 @@ export function TeamManagement() {
                           type="button"
                           onClick={() => void handleToggleActive(member)}
                           disabled={isSelf || busyId === `member-${member.id}`}
-                          className="rounded-md border border-blue-200 px-3 py-1 text-xs font-semibold text-blue-900 hover:bg-blue-50 disabled:opacity-50"
+                          className="rounded-full border border-line-strong px-3 py-1 text-xs font-semibold text-brand-900 hover:bg-cream disabled:opacity-50 transition-colors"
                         >
                           {member.is_active ? "Désactiver" : "Réactiver"}
                         </button>
@@ -335,16 +336,16 @@ export function TeamManagement() {
         )}
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
-        <h2 className="text-xl font-bold text-black">
+      <section className="space-y-3 rounded-card border border-line bg-white p-6 shadow-card">
+        <h2 className="text-xl font-semibold text-ink">
           Invitations en attente
         </h2>
         {pendingInvitations.length === 0 ? (
-          <p className="text-black">Aucune invitation en attente.</p>
+          <p className="text-ink-soft">Aucune invitation en attente.</p>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-blue-100">
-            <table className="min-w-full divide-y divide-blue-100 text-left text-sm">
-              <thead className="bg-blue-50 text-black">
+          <div className="overflow-x-auto rounded-xl border border-line">
+            <table className="min-w-full divide-y divide-line text-left text-sm">
+              <thead className="bg-brand-50 text-ink">
                 <tr>
                   <th className="px-4 py-3">Email</th>
                   <th className="px-4 py-3">Rôle</th>
@@ -353,7 +354,7 @@ export function TeamManagement() {
                   <th className="px-4 py-3">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-blue-100 text-black">
+              <tbody className="divide-y divide-line text-ink">
                 {pendingInvitations.map((invitation) => (
                   <tr key={invitation.id}>
                     <td className="px-4 py-3">{invitation.email}</td>
@@ -380,7 +381,7 @@ export function TeamManagement() {
                           disabled={
                             busyId === `invitation-${invitation.id}`
                           }
-                          className="rounded-md border border-blue-200 px-3 py-1 text-xs font-semibold text-blue-900 hover:bg-blue-50 disabled:opacity-50"
+                          className="rounded-full border border-line-strong px-3 py-1 text-xs font-semibold text-brand-900 hover:bg-cream disabled:opacity-50 transition-colors"
                         >
                           Renvoyer
                         </button>
@@ -390,7 +391,7 @@ export function TeamManagement() {
                           disabled={
                             busyId === `invitation-${invitation.id}`
                           }
-                          className="rounded-md border border-red-200 px-3 py-1 text-xs font-semibold text-red-900 hover:bg-red-50 disabled:opacity-50"
+                          className="rounded-full border border-red-200 px-3 py-1 text-xs font-semibold text-red-900 hover:bg-red-50 disabled:opacity-50 transition-colors"
                         >
                           Révoquer
                         </button>
@@ -405,7 +406,7 @@ export function TeamManagement() {
       </section>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-blue-950/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-sm p-4">
           <div
             role="dialog"
             aria-modal="true"
@@ -413,14 +414,14 @@ export function TeamManagement() {
             className="w-full max-w-lg space-y-4 rounded-2xl bg-white p-6 shadow-xl"
           >
             <div className="flex items-start justify-between gap-4">
-              <h2 id="invite-title" className="text-xl font-bold text-black">
+              <h2 id="invite-title" className="text-xl font-semibold text-ink">
                 {createdInvitation ? "Invitation créée" : "Inviter un membre"}
               </h2>
               <button
                 type="button"
                 onClick={closeModal}
                 aria-label="Fermer"
-                className="rounded-md px-2 py-1 text-lg font-bold text-black hover:bg-blue-50"
+                className="rounded-md px-2 py-1 text-lg font-bold text-ink hover:bg-cream"
               >
                 ×
               </button>
@@ -428,28 +429,28 @@ export function TeamManagement() {
 
             {createdInvitation ? (
               <div className="space-y-3">
-                <p className="text-sm text-black">
+                <p className="text-sm text-ink-soft">
                   Invitation pour <strong>{createdInvitation.email}</strong>{" "}
                   avec le rôle{" "}
                   <strong>{ROLE_LABELS[createdInvitation.role]}</strong>.
                 </p>
-                <p className="text-sm text-black">
+                <p className="text-sm text-ink-soft">
                   {createdInvitation.email_sent
                     ? "L’email d’invitation a été envoyé."
                     : "Email non envoyé : copiez le lien ci-dessous"}
                 </p>
-                <p className="text-xs text-orange-900">
+                <p className="text-xs text-amber-900">
                   Ce lien ne sera plus affiché : copiez-le maintenant.
                 </p>
                 {createdInvitation.invite_url && (
                   <>
-                    <code className="block break-all rounded-md bg-blue-50 p-3 text-xs text-black">
+                    <code className="block break-all rounded-md bg-brand-50 p-3 text-xs text-ink">
                       {createdInvitation.invite_url}
                     </code>
                     <button
                       type="button"
                       onClick={() => void copyLink()}
-                      className="rounded-md bg-blue-900 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-950"
+                      className="rounded-full bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800 transition-colors"
                     >
                       {copied ? "Lien copié ✓" : "Copier le lien"}
                     </button>
@@ -464,7 +465,7 @@ export function TeamManagement() {
             ) : (
               <form onSubmit={handleInvite} className="space-y-4">
                 <label className="block">
-                  <span className="mb-1 block text-sm font-medium text-black">
+                  <span className="mb-1 block text-sm font-medium text-ink">
                     Email
                   </span>
                   <input
@@ -472,13 +473,13 @@ export function TeamManagement() {
                     required
                     value={inviteEmail}
                     onChange={(event) => setInviteEmail(event.target.value)}
-                    className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+                    className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
                     placeholder="prenom.nom@entreprise.com"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="mb-1 block text-sm font-medium text-black">
+                  <span className="mb-1 block text-sm font-medium text-ink">
                     Rôle
                   </span>
                   <select
@@ -486,7 +487,7 @@ export function TeamManagement() {
                     onChange={(event) =>
                       setInviteRole(event.target.value as Role)
                     }
-                    className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+                    className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
                   >
                     {ROLE_OPTIONS.map((role) => (
                       <option key={role} value={role}>
@@ -505,7 +506,7 @@ export function TeamManagement() {
                 <button
                   type="submit"
                   disabled={inviting}
-                  className="w-full rounded-md bg-blue-900 px-4 py-2 font-semibold text-white hover:bg-blue-950 disabled:opacity-50"
+                  className={buttonClasses({ size: "lg", className: "w-full" })}
                 >
                   {inviting ? "Envoi…" : "Envoyer l’invitation"}
                 </button>

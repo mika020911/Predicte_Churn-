@@ -11,7 +11,7 @@ const marqueeItems = [
 export function Marquee() {
   return (
     <div
-      className="landing-marquee overflow-hidden py-6"
+      className="landing-marquee overflow-hidden py-8"
       aria-label="Fonctionnalités ChurnSight"
     >
       <div className="flex w-max">
@@ -24,7 +24,7 @@ export function Marquee() {
             {marqueeItems.map((item) => (
               <span
                 key={`${copy}-${item}`}
-                className="whitespace-nowrap rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-blue-900"
+                className="whitespace-nowrap rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink-soft"
               >
                 {item}
               </span>

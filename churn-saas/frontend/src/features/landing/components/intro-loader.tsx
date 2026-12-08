@@ -22,8 +22,8 @@ export function IntroLoader() {
       className="landing-intro pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-white"
     >
       <p className="text-4xl font-bold tracking-tight sm:text-5xl">
-        <WordReveal text="Churn" className="text-black" baseDelay={0} />
-        <WordReveal text="Sight" className="text-blue-800" baseDelay={100} />
+        <WordReveal text="Churn" className="text-ink" baseDelay={0} />
+        <WordReveal text="Sight" className="text-brand-800" baseDelay={100} />
       </p>
     </div>
   );

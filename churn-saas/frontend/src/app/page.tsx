@@ -350,12 +350,13 @@ export default function HomePage() {
       <StickyStory features={steps} />
 
       {/* Sécurité */}
-      <section id="securite" className="scroll-mt-20 bg-ink text-white">
-        <div className="relative isolate mx-auto max-w-7xl overflow-hidden px-5 py-20 sm:px-8 sm:py-28">
+      <section id="securite" className="relative isolate scroll-mt-20 overflow-hidden bg-ink text-white">
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
           <div
             aria-hidden="true"
             className="absolute -right-40 -top-40 -z-10 h-[30rem] w-[30rem] rounded-full bg-brand-600/30 blur-3xl"
           />
+          <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <Reveal className="max-w-3xl">
             <Eyebrow tone="inverse">Confiance</Eyebrow>
             <h2 className="mt-3 font-display text-4xl font-semibold tracking-display sm:text-5xl">
@@ -366,6 +367,18 @@ export default function HomePage() {
               clairs et prédictions que chacun peut comprendre.
             </p>
           </Reveal>
+
+          <Reveal delay={120}>
+            <Image
+              src="/images/landing/equipe-reunion.webp"
+              alt="Une équipe passe en revue des indicateurs clients sur grand écran"
+              width={1800}
+              height={1202}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="aspect-[4/3] w-full rounded-panel object-cover object-[55%_center] ring-1 ring-white/10"
+            />
+          </Reveal>
+          </div>
 
           <ul className="mt-14 grid gap-px overflow-hidden rounded-panel border border-white/10 bg-white/10 md:grid-cols-3">
             {security.map((item, index) => (

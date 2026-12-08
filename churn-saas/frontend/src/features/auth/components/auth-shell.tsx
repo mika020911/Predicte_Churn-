@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Brand } from "@/shared/layout/brand";
 import { Eyebrow } from "@/shared/ui";
@@ -63,7 +64,16 @@ export function AuthShell({ children, eyebrow, title, text, points = [] }: AuthS
           </div>
 
           {/* Aperçu d’une fiche client */}
-          <div aria-hidden="true" className="ml-auto w-full max-w-sm rotate-[-2deg] rounded-card bg-white p-5 text-ink shadow-float">
+          <div className="relative mt-10 pb-6 pl-6">
+          <Image
+            src="/images/landing/equipe-reunion.webp"
+            alt="Une équipe analyse des indicateurs clients en réunion"
+            width={1800}
+            height={1202}
+            sizes="(min-width: 1024px) 50vw, 0px"
+            className="h-[min(38vh,340px)] w-full rounded-panel object-cover object-[55%_40%] ring-1 ring-white/10"
+          />
+          <div aria-hidden="true" className="absolute bottom-0 left-0 w-64 rotate-[-2deg] rounded-card bg-white p-4 text-ink shadow-float">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-xs font-semibold text-brand-900">
@@ -71,20 +81,19 @@ export function AuthShell({ children, eyebrow, title, text, points = [] }: AuthS
                 </span>
                 <div>
                   <p className="text-sm font-semibold">Atelier Morel</p>
-                  <p className="text-xs text-ink-soft">Contrat mensuel · 14 mois</p>
+                  <p className="text-xs text-ink-soft">Mensuel · 14 mois</p>
                 </div>
               </div>
               <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-800 ring-1 ring-inset ring-red-200">
                 Élevé
               </span>
             </div>
-            <p className="mt-4 font-display text-4xl font-semibold tracking-display">92 %</p>
+            <p className="mt-3 font-display text-3xl font-semibold tracking-display">92 %</p>
             <p className="text-xs text-ink-soft">Risque de départ estimé</p>
             <div className="mt-4 space-y-2.5">
               {[
                 ["Échecs de paiement", 78],
                 ["Tendance d’usage", 61],
-                ["Tickets support", 34],
               ].map(([label, value]) => (
                 <div key={label as string}>
                   <div className="flex justify-between text-xs">
@@ -97,6 +106,7 @@ export function AuthShell({ children, eyebrow, title, text, points = [] }: AuthS
                 </div>
               ))}
             </div>
+          </div>
           </div>
         </div>
       </aside>

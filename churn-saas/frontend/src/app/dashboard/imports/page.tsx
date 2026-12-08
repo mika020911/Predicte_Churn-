@@ -8,18 +8,18 @@ export default function ImportsPage() {
   const { user, loading } = useAuth();
 
   if (loading) {
-    return <main className="p-6 text-black">Chargement…</main>;
+    return <div className="text-ink">Chargement…</div>;
   }
 
   if (!canImport(user?.role)) {
     return (
-      <main className="mx-auto max-w-3xl space-y-3 p-6 text-black">
-        <h1 className="text-2xl font-bold text-black">Import de fichiers</h1>
-        <p className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-900">
+      <div className="mx-auto max-w-3xl space-y-3 text-ink">
+        <h1 className="font-display text-3xl font-semibold tracking-display text-ink sm:text-[2.5rem] sm:leading-[1.1]">Import de fichiers</h1>
+        <p className="rounded-xl border border-line-strong bg-brand-50 p-4 text-brand-900">
           Votre rôle (lecture seule) ne permet pas d&apos;importer des fichiers.
           Vous pouvez consulter l&apos;historique des imports.
         </p>
-      </main>
+      </div>
     );
   }
 

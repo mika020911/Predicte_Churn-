@@ -66,39 +66,39 @@ export function DashboardContent() {
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <RecentImports block={dashboard.imports} />
 
-        <section className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
-          <p className="font-semibold text-blue-900">Accès rapides</p>
-          <h2 className="mt-1 text-xl font-bold text-black">
+        <section className="rounded-card border border-line bg-white p-5 shadow-card sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Accès rapides</p>
+          <h2 className="mt-1 text-xl font-semibold text-ink">
             Continuer votre travail
           </h2>
 
           <div className="mt-5 space-y-3">
             <Link
               href="/dashboard/customers"
-              className="flex items-center justify-between rounded-xl border border-blue-100 p-4 font-semibold text-black transition hover:bg-blue-50"
+              className="flex items-center justify-between rounded-xl border border-line p-4 font-semibold text-ink transition hover:bg-cream"
             >
               Consulter les clients
-              <span aria-hidden="true" className="text-blue-900">
+              <span aria-hidden="true" className="text-brand-900">
                 →
               </span>
             </Link>
 
             <Link
               href="/dashboard/imports"
-              className="flex items-center justify-between rounded-xl border border-blue-100 p-4 font-semibold text-black transition hover:bg-blue-50"
+              className="flex items-center justify-between rounded-xl border border-line p-4 font-semibold text-ink transition hover:bg-cream"
             >
               Lancer un nouvel import
-              <span aria-hidden="true" className="text-blue-900">
+              <span aria-hidden="true" className="text-brand-900">
                 →
               </span>
             </Link>
 
             <Link
               href="/dashboard/imports/history"
-              className="flex items-center justify-between rounded-xl border border-blue-100 p-4 font-semibold text-black transition hover:bg-blue-50"
+              className="flex items-center justify-between rounded-xl border border-line p-4 font-semibold text-ink transition hover:bg-cream"
             >
               Ouvrir l’historique
-              <span aria-hidden="true" className="text-blue-900">
+              <span aria-hidden="true" className="text-brand-900">
                 →
               </span>
             </Link>

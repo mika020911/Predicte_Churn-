@@ -131,7 +131,7 @@ export function RiskSettingsForm() {
 
   if (loading) {
     return (
-      <main className="p-6 text-black">Chargement des paramètres…</main>
+      <div className="text-ink">Chargement des paramètres…</div>
     );
   }
 
@@ -141,10 +141,10 @@ export function RiskSettingsForm() {
   const highValid = Number.isFinite(high) && high > 0 && high < 100;
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 p-6 text-black">
+    <div className="mx-auto max-w-4xl space-y-6 text-ink">
       <header>
-        <h1 className="text-3xl font-bold text-black">Paramètres</h1>
-        <p className="mt-2 text-black">
+        <h1 className="font-display text-3xl font-semibold tracking-display text-ink sm:text-[2.5rem] sm:leading-[1.1]">Paramètres</h1>
+        <p className="mt-2 text-ink-soft">
           Ajustez les seuils qui définissent les zones de risque de votre
           organisation. Chaque score est comparé à ces seuils.
         </p>
@@ -163,34 +163,34 @@ export function RiskSettingsForm() {
         <p
           role="status"
           aria-live="polite"
-          className="rounded-xl border border-green-300 bg-green-50 p-4 text-green-900"
+          className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-emerald-900"
         >
           {success}
         </p>
       )}
 
       {!canEdit && (
-        <p className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-900">
+        <p className="rounded-xl border border-line-strong bg-brand-50 p-4 text-brand-900">
           Lecture seule : seul un administrateur peut modifier ces seuils.
         </p>
       )}
 
-      <section className="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
-        <h2 className="text-xl font-bold text-black">Zones de risque</h2>
-        <p className="mt-1 text-sm text-black">
+      <section className="rounded-card border border-line bg-white p-6 shadow-card">
+        <h2 className="text-xl font-semibold text-ink">Zones de risque</h2>
+        <p className="mt-1 text-sm text-ink-soft">
           Aperçu avec les valeurs actuellement saisies.
         </p>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <article className="rounded-xl border border-green-200 bg-green-50 p-4">
-            <p className="font-semibold text-green-900">Faible</p>
-            <p className="mt-1 text-sm text-green-900">
+          <article className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+            <p className="font-semibold text-emerald-900">Faible</p>
+            <p className="mt-1 text-sm text-emerald-900">
               score &lt; {mediumValid ? `${medium} %` : "seuil moyen"}
             </p>
           </article>
-          <article className="rounded-xl border border-orange-200 bg-orange-50 p-4">
-            <p className="font-semibold text-orange-900">Moyen</p>
-            <p className="mt-1 text-sm text-orange-900">
+          <article className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+            <p className="font-semibold text-amber-900">Moyen</p>
+            <p className="mt-1 text-sm text-amber-900">
               {mediumValid ? `${medium} %` : "seuil moyen"} ≤ score &lt;{" "}
               {highValid ? `${high} %` : "seuil haut"}
             </p>
@@ -206,13 +206,13 @@ export function RiskSettingsForm() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-2xl border border-blue-100 bg-white p-6 shadow-sm"
+        className="space-y-5 rounded-card border border-line bg-white p-6 shadow-card"
       >
         <div>
-          <h2 className="text-xl font-bold text-black">
+          <h2 className="text-xl font-semibold text-ink">
             Modifier les seuils
           </h2>
-          <p className="mt-1 text-sm text-black">
+          <p className="mt-1 text-sm text-ink-soft">
             Valeurs en pourcentage. Le seuil moyen doit rester inférieur au
             seuil haut.
           </p>
@@ -220,7 +220,7 @@ export function RiskSettingsForm() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="block">
-            <span className="mb-2 block text-sm font-semibold text-black">
+            <span className="mb-2 block text-sm font-semibold text-ink">
               Seuil moyen (%)
             </span>
             <input
@@ -235,15 +235,15 @@ export function RiskSettingsForm() {
                 setThresholdMedium(event.target.value);
                 setSuccess(null);
               }}
-              className="w-full rounded-xl border border-blue-200 px-4 py-3 text-black outline-none transition focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+              className="w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-ink transition hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
             />
-            <span className="mt-1 block text-xs text-black">
+            <span className="mt-1 block text-xs text-ink">
               À partir de ce score, le client passe en zone moyenne.
             </span>
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-sm font-semibold text-black">
+            <span className="mb-2 block text-sm font-semibold text-ink">
               Seuil haut (%)
             </span>
             <input
@@ -258,16 +258,16 @@ export function RiskSettingsForm() {
                 setThresholdHigh(event.target.value);
                 setSuccess(null);
               }}
-              className="w-full rounded-xl border border-blue-200 px-4 py-3 text-black outline-none transition focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+              className="w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-ink transition hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
             />
-            <span className="mt-1 block text-xs text-black">
+            <span className="mt-1 block text-xs text-ink">
               À partir de ce score, le client passe en zone élevée.
             </span>
           </label>
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-black">
+          <p className="text-sm text-ink-soft">
             Dernière modification : {formatDate(updatedAt)}
           </p>
 
@@ -282,7 +282,7 @@ export function RiskSettingsForm() {
                 setError(null);
               }}
               disabled={saving}
-              className="rounded-xl border border-blue-200 px-5 py-3 font-semibold text-black transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full border border-line-strong px-5 py-3 font-semibold text-ink transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-50"
             >
               Valeurs par défaut
             </button>
@@ -290,7 +290,7 @@ export function RiskSettingsForm() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-full bg-brand-700 px-5 py-3 font-semibold text-white transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? "Enregistrement…" : "Enregistrer"}
             </button>
@@ -298,6 +298,6 @@ export function RiskSettingsForm() {
           )}
         </div>
       </form>
-    </main>
+    </div>
   );
 }

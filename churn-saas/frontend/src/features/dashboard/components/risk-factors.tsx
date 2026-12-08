@@ -14,14 +14,14 @@ export function RiskFactors({ block }: RiskFactorsProps) {
   const factors = buildRiskFactors(customers);
 
   return (
-    <section className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
+    <section className="rounded-card border border-line bg-white p-5 shadow-card sm:p-6">
       <div>
-        <p className="font-semibold text-blue-900">Facteurs de risque</p>
-        <h2 className="mt-1 text-xl font-bold text-black">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Facteurs de risque</p>
+        <h2 className="mt-1 text-xl font-semibold text-ink">
           Les plus fréquents
         </h2>
         {!block.loading && !block.error && customers.length > 0 && (
-          <p className="mt-2 text-sm text-black">
+          <p className="mt-2 text-sm text-ink-soft">
             Sur les {customers.length} clients au score le plus élevé.
           </p>
         )}
@@ -32,19 +32,19 @@ export function RiskFactors({ block }: RiskFactorsProps) {
           {[0, 1, 2, 3, 4].map((item) => (
             <div
               key={item}
-              className="h-10 w-full animate-pulse rounded-lg bg-blue-50"
+              className="h-10 w-full animate-pulse rounded-lg bg-cream-deep"
             />
           ))}
         </div>
       ) : block.error ? (
         <p className="mt-4 text-sm font-medium text-red-700">{block.error}</p>
       ) : customers.length === 0 ? (
-        <p className="mt-5 rounded-xl bg-blue-50 p-5 text-sm font-medium text-black">
+        <p className="mt-5 rounded-xl border border-dashed border-line-strong bg-cream p-5 text-sm text-ink-soft">
           Aucun client à risque élevé pour le moment : les facteurs fréquents
           apparaîtront dès que des clients seront classés en risque élevé.
         </p>
       ) : factors.length === 0 ? (
-        <p className="mt-5 rounded-xl bg-blue-50 p-5 text-sm font-medium text-black">
+        <p className="mt-5 rounded-xl border border-dashed border-line-strong bg-cream p-5 text-sm text-ink-soft">
           Aucun facteur détaillé disponible pour ces clients.
         </p>
       ) : (
@@ -52,15 +52,15 @@ export function RiskFactors({ block }: RiskFactorsProps) {
           {factors.map((factor, index) => (
             <li key={factor.feature}>
               <div className="flex items-center justify-between gap-3 text-sm">
-                <span className="font-semibold text-black">{factor.label}</span>
-                <span className="text-black">
+                <span className="font-semibold text-ink">{factor.label}</span>
+                <span className="text-ink">
                   {factor.count} client{factor.count > 1 ? "s" : ""} ·{" "}
                   {factor.share} %
                 </span>
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-blue-50">
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-brand-50">
                 <div
-                  className={`h-full rounded-full bg-blue-900 ${styles.barFill}`}
+                  className={`h-full rounded-full bg-brand-700 ${styles.barFill}`}
                   style={{
                     width: `${factor.share}%`,
                     animationDelay: `${index * DELAY_STEP}ms`,

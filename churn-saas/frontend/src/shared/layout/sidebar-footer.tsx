@@ -27,29 +27,29 @@ export function SidebarFooter({ collapsed, onNavigate }: SidebarFooterProps) {
   const email = user?.email ?? "";
 
   return (
-    <div className="border-t border-blue-100 p-4">
+    <div className="border-t border-line p-4">
       <nav aria-label="Navigation secondaire">
         <Link
           href="/dashboard/settings"
           aria-current={settingsActive ? "page" : undefined}
           onClick={onNavigate}
-          className={`group relative flex items-center gap-3 rounded-xl py-3 font-semibold transition ${
+          className={`group relative flex items-center gap-3 rounded-xl py-2.5 text-[0.9375rem] font-medium transition-colors ${
             settingsActive
-              ? "bg-blue-100 text-black"
-              : "text-black hover:bg-blue-50"
+              ? "bg-brand-50 font-semibold text-brand-800"
+              : "text-ink-soft hover:bg-cream hover:text-ink"
           } ${collapsed ? "px-3 lg:justify-center lg:px-0" : "px-3"}`}
         >
           <img
             src="/icons/parametres.png"
             alt=""
             aria-hidden="true"
-            className="h-5 w-5 shrink-0 object-contain"
+            className="h-5 w-5 shrink-0 object-contain opacity-80"
           />
           <span className={collapsed ? "lg:sr-only" : ""}>Paramètres</span>
           {settingsActive && (
             <span
               aria-hidden="true"
-              className={`ml-auto h-2 w-2 rounded-full bg-blue-800 ${
+              className={`absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-brand-700 ${
                 collapsed ? "lg:hidden" : ""
               }`}
             />
@@ -57,7 +57,7 @@ export function SidebarFooter({ collapsed, onNavigate }: SidebarFooterProps) {
           {collapsed && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-full top-1/2 z-10 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-blue-950 px-3 py-1.5 text-sm font-semibold text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 lg:block"
+              className="pointer-events-none absolute left-full top-1/2 z-10 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-sm font-semibold text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 lg:block"
             >
               Paramètres
             </span>
@@ -73,21 +73,21 @@ export function SidebarFooter({ collapsed, onNavigate }: SidebarFooterProps) {
       >
         <span
           aria-label={`Compte ${displayName}`}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet-100 font-bold text-violet-950"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-900"
         >
           {initials}
           {collapsed && <span className="sr-only">{displayName}</span>}
         </span>
         <div className={`min-w-0 ${collapsed ? "lg:hidden" : ""}`}>
-          <p className="truncate text-sm font-semibold text-black">
+          <p className="truncate text-sm font-semibold text-ink">
             {displayName}
           </p>
-          <p className="truncate text-xs text-black">{email}</p>
+          <p className="truncate text-xs text-ink-soft">{email}</p>
         </div>
         {collapsed && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-full top-1/2 z-10 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-blue-950 px-3 py-1.5 text-sm font-semibold text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 lg:block"
+            className="pointer-events-none absolute left-full top-1/2 z-10 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-sm font-semibold text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 lg:block"
           >
             {displayName}
           </span>
@@ -95,7 +95,7 @@ export function SidebarFooter({ collapsed, onNavigate }: SidebarFooterProps) {
       </div>
 
       <p
-        className={`mt-4 px-3 text-xs leading-5 text-black ${
+        className={`mt-4 px-3 text-xs leading-5 text-ink-soft ${
           collapsed ? "lg:hidden" : ""
         }`}
       >

@@ -1,8 +1,9 @@
 "use client";
 
+import { buttonClasses } from "@/shared/ui";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { BrandMark } from "@/shared/layout/brand-mark";
+import { AuthShell } from "./auth-shell";
 import { useAuth } from "@/features/auth/context/auth-context";
 import {
   PASSWORD_HELP,
@@ -51,61 +52,21 @@ export function RegisterForm() {
   }
 
   return (
-    <main className="min-h-screen bg-white p-4 text-black sm:p-8">
-      <div className="mx-auto grid min-h-[calc(100vh-2rem)] max-w-7xl overflow-hidden rounded-[2rem] border border-blue-100 bg-white shadow-2xl sm:min-h-[calc(100vh-4rem)] lg:grid-cols-2">
-        {/* Image réservée à la création de compte */}
-        <section className="relative hidden min-h-[700px] overflow-hidden lg:block">
-          <img
-            src="/images/login_image.png"
-            alt="Illustration ChurnSight"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-
-          <div className="absolute inset-0 bg-blue-950/45" />
-
-          <div className="relative z-10 flex h-full flex-col justify-between p-10 xl:p-14">
-            <div className="flex items-center gap-3">
-              <BrandMark className="h-12 w-12 ring-4 ring-white/20 rounded-[11px]" />
-              <span className="text-xl font-bold text-white">ChurnSight</span>
-            </div>
-
-            <div className="max-w-lg text-white">
-              <p className="mb-4 inline-flex rounded-full border border-white/50 px-4 py-2 text-sm font-semibold">
-                Bienvenue sur ChurnSight
-              </p>
-
-              <h1 className="text-4xl font-bold leading-tight xl:text-5xl">
-                Donnez à votre équipe les moyens d’agir plus tôt.
-              </h1>
-
-              <p className="mt-6 text-lg leading-8 text-white">
-                Créez votre espace organisation pour importer vos données et
-                explorer les risques de départ de vos clients.
-              </p>
-            </div>
-
-            <p className="text-sm text-white">
-              ChurnSight — prédiction et compréhension du risque client
-            </p>
-          </div>
-        </section>
-
-        {/* Formulaire d’inscription */}
-        <section className="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-12 xl:px-16">
-          <div className="w-full max-w-md">
-            <div className="mb-8 flex items-center gap-3 lg:hidden">
-              <BrandMark className="h-11 w-11" />
-              <span className="text-xl font-bold text-black">ChurnSight</span>
-            </div>
+    <AuthShell
+      eyebrow="Bienvenue sur ChurnSight"
+      title="Donnez à votre équipe les moyens d’agir plus tôt."
+      text="Créez votre espace organisation pour importer vos données et explorer les risques de départ de vos clients."
+      points={["Import CSV ou Excel avec association des colonnes", "Score et facteurs explicatifs pour chaque client", "Invitations d’équipe avec rôles"]}
+    >
 
             <div className="mb-7">
-              <p className="mb-3 font-semibold text-blue-800">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
                 Créez votre espace
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-black sm:text-4xl">
+              <h2 className="font-display text-[2.25rem] font-semibold leading-tight tracking-display text-ink sm:text-[2.75rem]">
                 Créer un compte
               </h2>
-              <p className="mt-3 leading-6 text-black">
+              <p className="mt-3 leading-6 text-ink-soft">
                 Inscrivez votre organisation pour commencer.
               </p>
             </div>
@@ -121,7 +82,7 @@ export function RegisterForm() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <label className="block">
-                <span className="mb-2 block text-sm font-semibold text-black">
+                <span className="mb-2 block text-sm font-semibold text-ink">
                   Nom complet
                 </span>
                 <input
@@ -131,12 +92,12 @@ export function RegisterForm() {
                   value={fullName}
                   onChange={(event) => setFullName(event.target.value)}
                   placeholder="Ex. Amina Randria"
-                  className="w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-black outline-none placeholder:text-black focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-ink placeholder:text-ink-soft/70 transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
                 />
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-semibold text-black">
+                <span className="mb-2 block text-sm font-semibold text-ink">
                   Nom de l’organisation
                 </span>
                 <input
@@ -146,12 +107,12 @@ export function RegisterForm() {
                   value={organizationName}
                   onChange={(event) => setOrganizationName(event.target.value)}
                   placeholder="Ex. Acme"
-                  className="w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-black outline-none placeholder:text-black focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-ink placeholder:text-ink-soft/70 transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
                 />
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-semibold text-black">
+                <span className="mb-2 block text-sm font-semibold text-ink">
                   Adresse email
                 </span>
                 <div className="relative">
@@ -168,13 +129,13 @@ export function RegisterForm() {
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="nom@entreprise.com"
-                    className="w-full rounded-xl border border-blue-200 bg-white py-3 pl-12 pr-4 text-black outline-none placeholder:text-black focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                    className="w-full rounded-xl border border-line-strong bg-white py-3 pl-12 pr-4 text-ink placeholder:text-ink-soft/70 transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
                   />
                 </div>
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-semibold text-black">
+                <span className="mb-2 block text-sm font-semibold text-ink">
                   Mot de passe
                 </span>
                 <input
@@ -186,9 +147,9 @@ export function RegisterForm() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Au moins 12 caractères"
-                  className="w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-black outline-none placeholder:text-black focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-ink placeholder:text-ink-soft/70 transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
                 />
-                <span className="mt-1 block text-xs text-black">
+                <span className="mt-1 block text-xs text-ink">
                   {PASSWORD_HELP}
                 </span>
               </label>
@@ -196,24 +157,21 @@ export function RegisterForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-blue-700 px-5 py-3.5 font-semibold text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className={buttonClasses({ size: "lg", className: "w-full" })}
               >
                 {loading ? "Création en cours…" : "Créer mon compte"}
               </button>
             </form>
 
-            <p className="mt-7 text-center text-black">
+            <p className="mt-7 text-center text-ink">
               Vous avez déjà un compte ?{" "}
               <Link
                 href="/auth/login"
-                className="font-semibold text-blue-800 underline underline-offset-4 hover:text-blue-950"
+                className="font-semibold text-brand-700 underline-offset-4 hover:underline"
               >
                 Se connecter
               </Link>
             </p>
-          </div>
-        </section>
-      </div>
-    </main>
+          </AuthShell>
   );
 }

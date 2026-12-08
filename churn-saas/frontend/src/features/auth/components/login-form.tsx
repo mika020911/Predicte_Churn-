@@ -1,8 +1,9 @@
 "use client";
 
+import { buttonClasses } from "@/shared/ui";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { BrandMark } from "@/shared/layout/brand-mark";
+import { AuthShell } from "./auth-shell";
 import { useAuth } from "@/features/auth/context/auth-context";
 
 export function LoginForm() {
@@ -31,62 +32,20 @@ export function LoginForm() {
   }
 
   return (
-    <main className="min-h-screen bg-white p-4 text-black sm:p-8">
-      <div className="mx-auto grid min-h-[calc(100vh-2rem)] max-w-7xl overflow-hidden rounded-[2rem] border border-blue-100 bg-white shadow-2xl sm:min-h-[calc(100vh-4rem)] lg:grid-cols-2">
-        {/* Panneau visuel */}
-        <section className="relative hidden min-h-[680px] overflow-hidden lg:block">
-<div
-  aria-hidden="true"
-  className="absolute inset-0 bg-gradient-to-br from-blue-950 via-blue-800 to-violet-800"
-/>
-
-          <div className="absolute inset-0 bg-blue-950/45" />
-
-          <div className="relative z-10 flex h-full flex-col justify-between p-10 xl:p-14">
-            <div className="flex items-center gap-3">
-              <BrandMark className="h-12 w-12 ring-4 ring-white/20 rounded-[11px]" />
-              <span className="text-xl font-bold text-white">ChurnSight</span>
-            </div>
-
-            <div className="max-w-lg text-white">
-              <p className="mb-4 inline-flex rounded-full border border-white/50 px-4 py-2 text-sm font-semibold">
-                Analyse intelligente du churn
-              </p>
-
-              <h1 className="text-4xl font-bold leading-tight xl:text-5xl">
-                Anticipez les départs.
-                <br />
-                Renforcez vos relations clients.
-              </h1>
-
-              <p className="mt-6 max-w-md text-lg leading-8 text-white">
-                Identifiez les clients à risque et comprenez les facteurs qui
-                influencent leurs prédictions.
-              </p>
-            </div>
-
-            <p className="text-sm text-white">
-              ChurnSight — prédiction et compréhension du risque client
-            </p>
-          </div>
-        </section>
-
-        {/* Formulaire */}
-        <section className="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-12 xl:px-20">
-          <div className="w-full max-w-md">
-            <div className="mb-8 flex items-center gap-3 lg:hidden">
-              <BrandMark className="h-11 w-11" />
-              <span className="text-xl font-bold text-black">ChurnSight</span>
-            </div>
+    <AuthShell
+      eyebrow="Analyse intelligente du churn"
+      title="Anticipez les départs. Renforcez vos relations clients."
+      text="Identifiez les clients à risque et comprenez les facteurs qui influencent leurs prédictions."
+    >
 
             <div className="mb-8">
-              <p className="mb-3 font-semibold text-blue-800">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
                 Bienvenue sur ChurnSight
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-black sm:text-4xl">
+              <h2 className="font-display text-[2.25rem] font-semibold leading-tight tracking-display text-ink sm:text-[2.75rem]">
                 Connectez-vous
               </h2>
-              <p className="mt-3 leading-6 text-black">
+              <p className="mt-3 leading-6 text-ink-soft">
                 Accédez à votre espace d’analyse du risque client.
               </p>
             </div>
@@ -104,7 +63,7 @@ export function LoginForm() {
               <div>
                 <label
                   htmlFor="email"
-                  className="mb-2 block text-sm font-semibold text-black"
+                  className="mb-2 block text-sm font-semibold text-ink"
                 >
                   Adresse email
                 </label>
@@ -125,7 +84,7 @@ export function LoginForm() {
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="nom@entreprise.com"
-                    className="w-full rounded-xl border border-blue-200 bg-white py-3.5 pl-12 pr-4 text-black outline-none transition placeholder:text-black focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                    className="w-full rounded-xl border border-line-strong bg-white h-12 pl-12 pr-4 text-ink transition placeholder:text-ink-soft/70 hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
                   />
                 </div>
               </div>
@@ -134,14 +93,14 @@ export function LoginForm() {
                 <div className="mb-2 flex items-center justify-between gap-4">
                   <label
                     htmlFor="password"
-                    className="text-sm font-semibold text-black"
+                    className="text-sm font-semibold text-ink"
                   >
                     Mot de passe
                   </label>
 
                   <Link
                     href="/auth/forgot-password"
-                    className="text-sm font-semibold text-blue-800 underline underline-offset-4 hover:text-blue-950"
+                    className="text-sm font-semibold text-brand-700 underline-offset-4 hover:underline"
                   >
                     Mot de passe oublié ?
                   </Link>
@@ -156,7 +115,7 @@ export function LoginForm() {
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     placeholder="Saisissez votre mot de passe"
-                    className="w-full rounded-xl border border-blue-200 bg-white py-3.5 pl-4 pr-12 text-black outline-none transition placeholder:text-black focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                    className="w-full rounded-xl border border-line-strong bg-white h-12 pl-4 pr-12 text-ink transition placeholder:text-ink-soft/70 hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
                   />
 
                   <button
@@ -168,7 +127,7 @@ export function LoginForm() {
                         : "Afficher le mot de passe"
                     }
                     aria-pressed={showPassword}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 focus:outline-none focus:ring-2 focus:ring-brand-700"
                   >
                     <img
                       src="/icons/oeil.png"
@@ -183,28 +142,25 @@ export function LoginForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-blue-700 px-5 py-3.5 font-semibold text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className={buttonClasses({ size: "lg", className: "w-full" })}
               >
                 {loading ? "Connexion en cours…" : "Se connecter"}
               </button>
             </form>
 
-            <p className="mt-8 text-center text-black">
+            <p className="mt-8 text-center text-ink-soft">
               Vous n’avez pas encore de compte ?{" "}
               <Link
                 href="/auth/register"
-                className="font-semibold text-blue-800 underline underline-offset-4 hover:text-blue-950"
+                className="font-semibold text-brand-700 underline-offset-4 hover:underline"
               >
                 Créer un compte
               </Link>
             </p>
 
-            <p className="mt-10 text-center text-xs text-black">
+            <p className="mt-10 text-center text-xs text-ink-soft">
               En vous connectant, vous accédez aux données de votre organisation.
             </p>
-          </div>
-        </section>
-      </div>
-    </main>
+          </AuthShell>
   );
 }

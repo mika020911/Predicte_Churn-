@@ -21,17 +21,17 @@ export function UpcomingActions({ todo, overdue }: UpcomingActionsProps) {
       : null;
 
   return (
-    <section className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
+    <section className="rounded-card border border-line bg-white p-5 shadow-card sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="font-semibold text-blue-900">Rétention</p>
-          <h2 className="mt-1 text-xl font-bold text-black">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Rétention</p>
+          <h2 className="mt-1 text-xl font-semibold text-ink">
             Prochaines actions
           </h2>
         </div>
         <Link
           href="/dashboard/actions"
-          className="font-semibold text-blue-900 underline underline-offset-4"
+          className="text-sm font-semibold text-brand-700 underline-offset-4 hover:underline"
         >
           Voir toutes les actions
         </Link>
@@ -42,18 +42,18 @@ export function UpcomingActions({ todo, overdue }: UpcomingActionsProps) {
           {[0, 1, 2, 3, 4].map((item) => (
             <div
               key={item}
-              className="h-14 w-full animate-pulse rounded-xl bg-blue-50"
+              className="h-14 w-full animate-pulse rounded-xl bg-cream-deep"
             />
           ))}
         </div>
       ) : error ? (
         <p className="mt-4 text-sm font-medium text-red-700">{error}</p>
       ) : actions.length === 0 ? (
-        <p className="mt-5 rounded-xl bg-blue-50 p-5 text-sm font-medium text-black">
+        <p className="mt-5 rounded-xl border border-dashed border-line-strong bg-cream p-5 text-sm text-ink-soft">
           Aucune action à faire ou en retard pour le moment.
         </p>
       ) : (
-        <ul className="mt-5 divide-y divide-blue-100">
+        <ul className="mt-5 divide-y divide-line">
           {actions.map((action) => {
             const late = isActionOverdue(action);
 
@@ -61,13 +61,13 @@ export function UpcomingActions({ todo, overdue }: UpcomingActionsProps) {
               <li key={action.id}>
                 <Link
                   href="/dashboard/actions"
-                  className="flex flex-col gap-2 py-4 transition hover:bg-blue-50 sm:flex-row sm:items-center sm:justify-between sm:px-3"
+                  className="flex flex-col gap-2 py-4 transition hover:bg-cream sm:flex-row sm:items-center sm:justify-between sm:px-3"
                 >
                   <div className="min-w-0">
-                    <p className="font-semibold text-black">
+                    <p className="font-semibold text-ink">
                       {ACTION_TYPE_LABELS[action.action_type]}
                     </p>
-                    <p className="mt-1 text-sm text-black">
+                    <p className="mt-1 text-sm text-ink-soft">
                       Échéance : {formatActionDate(action.due_date)}
                     </p>
                   </div>

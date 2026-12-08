@@ -200,17 +200,17 @@ export function RetentionPanel({
   }
 
   return (
-    <section className="space-y-5 rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
+    <section className="space-y-5 rounded-card border border-line bg-white p-6 shadow-card">
       <div>
-        <h2 className="text-xl font-bold text-black">Suivi de rétention</h2>
-        <p className="mt-1 text-sm text-black">
+        <h2 className="text-xl font-semibold text-ink">Suivi de rétention</h2>
+        <p className="mt-1 text-sm text-ink-soft">
           Statut, propriétaire du suivi et journal des actions menées.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <p className="mb-1 text-sm font-semibold text-black">
+          <p className="mb-1 text-sm font-semibold text-ink">
             Statut de rétention
           </p>
           {writable ? (
@@ -220,7 +220,7 @@ export function RetentionPanel({
                 void handleStatusChange(event.target.value as RetentionStatus)
               }
               disabled={saving === "status"}
-              className="w-full rounded-md border border-slate-400 px-3 py-2 text-black disabled:opacity-50"
+              className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink disabled:opacity-50 transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
             >
               {RETENTION_STATUS_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -229,20 +229,20 @@ export function RetentionPanel({
               ))}
             </select>
           ) : (
-            <span className="inline-flex rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-900">
+            <span className="inline-flex rounded-full bg-brand-100 px-3 py-1 text-sm font-semibold text-brand-900">
               {RETENTION_STATUS_LABELS[status]}
             </span>
           )}
         </div>
 
         <div>
-          <p className="mb-1 text-sm font-semibold text-black">Propriétaire</p>
+          <p className="mb-1 text-sm font-semibold text-ink">Propriétaire</p>
           {writable ? (
             <select
               value={ownerId}
               onChange={(event) => void handleOwnerChange(event.target.value)}
               disabled={saving === "owner"}
-              className="w-full rounded-md border border-slate-400 px-3 py-2 text-black disabled:opacity-50"
+              className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink disabled:opacity-50 transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
             >
               <option value="">Non attribué</option>
               {users.map((member) => (
@@ -253,7 +253,7 @@ export function RetentionPanel({
               ))}
             </select>
           ) : (
-            <p className="text-sm text-black">{ownerLabel}</p>
+            <p className="text-sm text-ink-soft">{ownerLabel}</p>
           )}
         </div>
       </div>
@@ -265,9 +265,9 @@ export function RetentionPanel({
       )}
 
       <div>
-        <h3 className="text-lg font-bold text-black">Actions suggérées</h3>
+        <h3 className="text-lg font-semibold text-ink">Actions suggérées</h3>
         {suggestedActions.length === 0 ? (
-          <p className="mt-2 text-sm text-black">
+          <p className="mt-2 text-sm text-ink-soft">
             Aucune suggestion pour ce client.
           </p>
         ) : (
@@ -275,13 +275,13 @@ export function RetentionPanel({
             {suggestedActions.map((suggestion, index) => (
               <li
                 key={`${suggestion.action_type}-${index}`}
-                className="flex flex-wrap items-center gap-3 rounded-xl bg-blue-50 px-4 py-3"
+                className="flex flex-wrap items-center gap-3 rounded-xl bg-brand-50 px-4 py-3"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-black">
+                  <p className="text-sm font-medium text-ink">
                     {suggestion.label}
                   </p>
-                  <p className="mt-1 text-xs text-black">
+                  <p className="mt-1 text-xs text-ink">
                     {ACTION_TYPE_LABELS[suggestion.action_type]}
                     {suggestion.feature
                       ? ` · ${featureLabel(suggestion.feature)}`
@@ -296,7 +296,7 @@ export function RetentionPanel({
                     type="button"
                     onClick={() => void handleSuggested(suggestion, index)}
                     disabled={busySuggestion !== null}
-                    className="rounded-md bg-blue-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-950 disabled:opacity-50"
+                    className="rounded-full bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-800 disabled:opacity-50 transition-colors"
                   >
                     {busySuggestion === index ? "Ajout…" : "Ajouter"}
                   </button>
@@ -310,12 +310,12 @@ export function RetentionPanel({
       {writable && (
         <form
           onSubmit={handleCreate}
-          className="space-y-3 rounded-xl border border-blue-100 p-4"
+          className="space-y-3 rounded-xl border border-line p-4"
         >
-          <h3 className="text-lg font-bold text-black">Nouvelle action</h3>
+          <h3 className="text-lg font-semibold text-ink">Nouvelle action</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block text-sm font-medium text-black">
+              <span className="mb-1 block text-sm font-medium text-ink">
                 Type d’action
               </span>
               <select
@@ -323,7 +323,7 @@ export function RetentionPanel({
                 onChange={(event) =>
                   setActionType(event.target.value as ActionType)
                 }
-                className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+                className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
               >
                 {ACTION_TYPE_OPTIONS.map((option) => (
                   <option key={option} value={option}>
@@ -333,19 +333,19 @@ export function RetentionPanel({
               </select>
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm font-medium text-black">
+              <span className="mb-1 block text-sm font-medium text-ink">
                 Échéance
               </span>
               <input
                 type="date"
                 value={dueDate}
                 onChange={(event) => setDueDate(event.target.value)}
-                className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+                className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
               />
             </label>
           </div>
           <label className="block">
-            <span className="mb-1 block text-sm font-medium text-black">
+            <span className="mb-1 block text-sm font-medium text-ink">
               Note
             </span>
             <textarea
@@ -353,14 +353,14 @@ export function RetentionPanel({
               onChange={(event) => setNote(event.target.value)}
               maxLength={4000}
               rows={2}
-              className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+              className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
               placeholder="Contenu de l’action (optionnel)…"
             />
           </label>
           <button
             type="submit"
             disabled={saving === "create"}
-            className="rounded-md bg-blue-900 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-950 disabled:opacity-50"
+            className="rounded-full bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800 disabled:opacity-50 transition-colors"
           >
             {saving === "create" ? "Ajout…" : "Ajouter l’action"}
           </button>
@@ -368,13 +368,13 @@ export function RetentionPanel({
       )}
 
       <div>
-        <h3 className="text-lg font-bold text-black">
+        <h3 className="text-lg font-semibold text-ink">
           Journal des actions
           {actions.length > 0 ? ` (${actions.length})` : ""}
         </h3>
         <div className="mt-3">
           {loading ? (
-            <p className="text-sm text-black">Chargement des actions…</p>
+            <p className="text-sm text-ink-soft">Chargement des actions…</p>
           ) : (
             <ActionTimeline
               actions={actions}

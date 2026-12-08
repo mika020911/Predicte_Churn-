@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonClasses } from "@/shared/ui";
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/features/auth/context/auth-context";
@@ -59,7 +60,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     )?.title ?? "ChurnSight";
 
   return (
-    <div className="min-h-screen bg-[#f5f8ff] text-black">
+    <div className="min-h-screen bg-cream text-ink">
       <DashboardNav
         mobileOpen={mobileOpen}
         onNavigate={() => setMobileOpen(false)}
@@ -75,14 +76,14 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             : ""
         } ${collapsed ? "lg:pl-20" : "lg:pl-[270px]"}`}
       >
-        <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-blue-100 bg-white px-4 sm:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-white/85 px-4 backdrop-blur-md sm:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((open) => !open)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-200 text-black lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:bg-cream lg:hidden"
             >
               {mobileOpen ? (
                 <span aria-hidden="true" className="text-2xl leading-none">
@@ -95,42 +96,43 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               )}
             </button>
 
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-blue-900">
-                ChurnSight
-              </p>
-              <h1 className="text-lg font-bold text-black sm:text-xl">
+            <nav aria-label="Fil d’Ariane" className="flex items-center gap-2 text-sm">
+              <span className="hidden text-ink-soft sm:inline">ChurnSight</span>
+              <span aria-hidden="true" className="hidden text-line-strong sm:inline">
+                /
+              </span>
+              <span aria-current="page" className="font-semibold text-ink">
                 {pageTitle}
-              </h1>
-            </div>
+              </span>
+            </nav>
           </div>
 
           <button
             type="button"
             onClick={logout}
             title="Se déconnecter"
-            className="flex h-10 items-center gap-2 rounded-xl border border-blue-200 px-3 text-sm font-semibold text-black transition hover:bg-blue-50"
+            className={buttonClasses({ variant: "secondary", size: "sm", className: "px-3 sm:px-4" })}
           >
             <img
               src="/icons/logout.png"
               alt=""
               aria-hidden="true"
-              className="h-5 w-5 object-contain"
+              className="h-4 w-4 object-contain"
             />
             <span className="hidden sm:inline">Déconnexion</span>
           </button>
         </header>
 
-        <main className="mx-auto max-w-[1500px] p-4 sm:p-8">
+        <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-8 sm:py-10">
           {loading || !token ? (
             <div
               role="status"
               aria-live="polite"
-              className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-sm text-blue-900"
+              className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-sm text-brand-900"
             >
               <span
                 aria-hidden="true"
-                className="h-8 w-8 animate-spin rounded-full border-2 border-blue-200 border-t-blue-700 motion-reduce:animate-none"
+                className="h-8 w-8 animate-spin rounded-full border-2 border-line-strong border-t-brand-700 motion-reduce:animate-none"
               />
               {loading ? "Chargement de votre espace…" : "Redirection vers la connexion…"}
             </div>

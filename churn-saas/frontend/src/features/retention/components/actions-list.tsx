@@ -75,18 +75,18 @@ export function ActionsList() {
   }, [authLoading, token, loadActions]);
 
   return (
-    <section className="mx-auto max-w-6xl space-y-6 p-6 text-black">
+    <section className="mx-auto max-w-6xl space-y-6 p-6 text-ink">
       <header>
-        <h1 className="text-3xl font-bold text-black">Actions de rétention</h1>
-        <p className="mt-1 text-black">
+        <h1 className="font-display text-3xl font-semibold tracking-display text-ink sm:text-[2.5rem] sm:leading-[1.1]">Actions de rétention</h1>
+        <p className="mt-1 text-ink-soft">
           Journal des actions menées sur les clients à risque, toutes fiches
           confondues.
         </p>
       </header>
 
-      <div className="flex flex-col gap-4 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:flex-row sm:items-end">
+      <div className="flex flex-col gap-4 rounded-card border border-line bg-white p-4 shadow-card sm:flex-row sm:items-end">
         <label className="block sm:w-56">
-          <span className="mb-1 block text-sm font-semibold text-black">
+          <span className="mb-1 block text-sm font-semibold text-ink">
             Statut
           </span>
           <select
@@ -94,7 +94,7 @@ export function ActionsList() {
             onChange={(event) =>
               setStatus(event.target.value as StatusFilter)
             }
-            className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+            className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
           >
             <option value="all">Tous les statuts</option>
             {ACTION_STATUS_OPTIONS.map((option) => (
@@ -107,13 +107,13 @@ export function ActionsList() {
 
         {users.length > 0 ? (
           <label className="block sm:w-56">
-            <span className="mb-1 block text-sm font-semibold text-black">
+            <span className="mb-1 block text-sm font-semibold text-ink">
               Propriétaire
             </span>
             <select
               value={owner}
               onChange={(event) => setOwner(event.target.value)}
-              className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+              className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
             >
               <option value="">Tous les propriétaires</option>
               {users.map((member) => (
@@ -127,7 +127,7 @@ export function ActionsList() {
         ) : (
           !writable && (
             <label className="block sm:w-56">
-              <span className="mb-1 block text-sm font-semibold text-black">
+              <span className="mb-1 block text-sm font-semibold text-ink">
                 Propriétaire (ID)
               </span>
               <input
@@ -136,13 +136,13 @@ export function ActionsList() {
                 value={owner}
                 onChange={(event) => setOwner(event.target.value)}
                 placeholder="Tous les propriétaires"
-                className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+                className="w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
               />
             </label>
           )
         )}
 
-        <label className="flex items-center gap-2 pb-2 text-sm font-semibold text-black">
+        <label className="flex items-center gap-2 pb-2 text-sm font-semibold text-ink">
           <input
             type="checkbox"
             checked={overdue}
@@ -160,15 +160,15 @@ export function ActionsList() {
       )}
 
       {loading ? (
-        <p className="text-black">Chargement des actions…</p>
+        <p className="text-ink-soft">Chargement des actions…</p>
       ) : actions.length === 0 ? (
-        <p className="rounded-2xl border border-blue-100 bg-white p-6 text-black shadow-sm">
+        <p className="rounded-card border border-line bg-white p-6 text-ink shadow-card">
           Aucune action ne correspond à ces filtres.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-blue-100 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-blue-100 text-left text-sm">
-            <thead className="bg-blue-50 text-black">
+        <div className="overflow-x-auto rounded-card border border-line bg-white shadow-card">
+          <table className="min-w-full divide-y divide-line text-left text-sm">
+            <thead className="bg-brand-50 text-ink">
               <tr>
                 <th className="px-4 py-3">Client</th>
                 <th className="px-4 py-3">Type</th>
@@ -178,7 +178,7 @@ export function ActionsList() {
                 <th className="px-4 py-3">Note</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-blue-100 text-black">
+            <tbody className="divide-y divide-line text-ink">
               {actions.map((action) => {
                 const overdueAction = isActionOverdue(action);
                 return (
@@ -186,7 +186,7 @@ export function ActionsList() {
                     <td className="px-4 py-3">
                       <Link
                         href={`/dashboard/customers/${action.customer_id}`}
-                        className="text-blue-800 underline underline-offset-4 hover:text-blue-950"
+                        className="text-brand-800 underline underline-offset-4 hover:text-brand-950"
                       >
                         Client #{action.customer_id}
                       </Link>

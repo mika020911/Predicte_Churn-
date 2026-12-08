@@ -1,5 +1,7 @@
 "use client";
 
+import { buttonClasses } from "@/shared/ui";
+import { AuthShell } from "@/features/auth/components/auth-shell";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { submitNewPassword } from "../api/auth-api";
@@ -62,11 +64,11 @@ export function ResetPasswordForm() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-white p-6 text-black">
-      <section className="w-full max-w-md space-y-5 rounded-xl border border-slate-300 bg-white p-8">
-        <h1 className="text-2xl font-bold text-black">
+    <AuthShell eyebrow="Accès au compte" title="Choisissez un nouveau mot de passe." text="Le lien reçu par email est valable pour une durée limitée.">
+      <section className="space-y-5">
+        <h2 className="font-display text-[2.25rem] font-semibold leading-tight tracking-display text-ink">
           Choisir un nouveau mot de passe
-        </h1>
+        </h2>
 
         {!token && (
           <p role="alert" className="text-red-900">
@@ -77,7 +79,7 @@ export function ResetPasswordForm() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <label className="block">
-            <span className="mb-1 block font-medium text-black">
+            <span className="mb-2 block text-sm font-semibold text-ink">
               Nouveau mot de passe
             </span>
             <input
@@ -87,16 +89,16 @@ export function ResetPasswordForm() {
               maxLength={PASSWORD_MAX_LENGTH}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+              className="w-full rounded-xl border border-line-strong bg-white h-12 px-4 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
               autoComplete="new-password"
             />
-            <span className="mt-1 block text-xs text-black">
+            <span className="mt-1 block text-xs text-ink">
               {PASSWORD_HELP}
             </span>
           </label>
 
           <label className="block">
-            <span className="mb-1 block font-medium text-black">
+            <span className="mb-2 block text-sm font-semibold text-ink">
               Confirmer le mot de passe
             </span>
             <input
@@ -106,13 +108,13 @@ export function ResetPasswordForm() {
               maxLength={PASSWORD_MAX_LENGTH}
               value={confirmation}
               onChange={(event) => setConfirmation(event.target.value)}
-              className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+              className="w-full rounded-xl border border-line-strong bg-white h-12 px-4 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
               autoComplete="new-password"
             />
           </label>
 
           {message && (
-            <p role="status" className="rounded-md bg-green-50 p-3 text-green-900">
+            <p role="status" className="rounded-md bg-emerald-50 p-3 text-emerald-900">
               {message}
             </p>
           )}
@@ -126,18 +128,18 @@ export function ResetPasswordForm() {
           <button
             type="submit"
             disabled={loading || !token}
-            className="w-full rounded-md bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+            className={buttonClasses({ size: "lg", className: "w-full" })}
           >
             {loading ? "Mise à jour…" : "Réinitialiser le mot de passe"}
           </button>
         </form>
 
         {message && (
-          <Link href="/auth/login" className="text-blue-800 underline">
+          <Link href="/auth/login" className="inline-block pt-2 text-sm font-semibold text-brand-700 underline-offset-4 hover:underline">
             Aller à la connexion
           </Link>
         )}
       </section>
-    </main>
+    </AuthShell>
   );
 }

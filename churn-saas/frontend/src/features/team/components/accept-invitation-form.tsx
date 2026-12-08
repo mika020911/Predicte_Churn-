@@ -1,5 +1,7 @@
 "use client";
 
+import { buttonClasses } from "@/shared/ui";
+import { AuthShell } from "@/features/auth/components/auth-shell";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useAuth } from "@/features/auth/context/auth-context";
@@ -117,9 +119,9 @@ export function AcceptInvitationForm() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-white p-6 text-black">
-      <section className="w-full max-w-md space-y-5 rounded-xl border border-slate-300 bg-white p-8">
-        <h1 className="text-2xl font-bold text-black">Rejoindre l’équipe</h1>
+    <AuthShell eyebrow="Invitation" title="Rejoignez votre équipe sur ChurnSight." text="Créez votre accès pour consulter les clients à risque et suivre les actions de rétention avec votre équipe.">
+      <section className="space-y-5">
+        <h2 className="font-display text-[2.25rem] font-semibold leading-tight tracking-display text-ink">Rejoindre l’équipe</h2>
 
         {previewError && (
           <p role="alert" className="text-red-900">
@@ -128,7 +130,7 @@ export function AcceptInvitationForm() {
         )}
 
         {preview && (
-          <p className="text-black">
+          <p className="text-ink-soft">
             <strong>{preview.organization_name}</strong> vous invite avec le rôle{" "}
             <strong>{ROLE_LABELS[preview.role] ?? preview.role}</strong> (
             {preview.email}).
@@ -137,7 +139,7 @@ export function AcceptInvitationForm() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <label className="block">
-            <span className="mb-1 block font-medium text-black">
+            <span className="mb-2 block text-sm font-semibold text-ink">
               Nom complet
             </span>
             <input
@@ -146,13 +148,13 @@ export function AcceptInvitationForm() {
               maxLength={255}
               value={fullName}
               onChange={(event) => setFullName(event.target.value)}
-              className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+              className="w-full rounded-xl border border-line-strong bg-white h-12 px-4 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
               autoComplete="name"
             />
           </label>
 
           <label className="block">
-            <span className="mb-1 block font-medium text-black">
+            <span className="mb-2 block text-sm font-semibold text-ink">
               Mot de passe
             </span>
             <input
@@ -162,16 +164,16 @@ export function AcceptInvitationForm() {
               maxLength={PASSWORD_MAX_LENGTH}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+              className="w-full rounded-xl border border-line-strong bg-white h-12 px-4 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
               autoComplete="new-password"
             />
-            <span className="mt-1 block text-xs text-black">
+            <span className="mt-1 block text-xs text-ink">
               {PASSWORD_HELP}
             </span>
           </label>
 
           <label className="block">
-            <span className="mb-1 block font-medium text-black">
+            <span className="mb-2 block text-sm font-semibold text-ink">
               Confirmer le mot de passe
             </span>
             <input
@@ -181,7 +183,7 @@ export function AcceptInvitationForm() {
               maxLength={PASSWORD_MAX_LENGTH}
               value={confirmation}
               onChange={(event) => setConfirmation(event.target.value)}
-              className="w-full rounded-md border border-slate-400 px-3 py-2 text-black"
+              className="w-full rounded-xl border border-line-strong bg-white h-12 px-4 text-ink transition-[border-color,box-shadow] hover:border-ink/30 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15"
               autoComplete="new-password"
             />
           </label>
@@ -195,16 +197,16 @@ export function AcceptInvitationForm() {
           <button
             type="submit"
             disabled={loading || !token || preview === null}
-            className="w-full rounded-md bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+            className={buttonClasses({ size: "lg", className: "w-full" })}
           >
             {loading ? "Création du compte…" : "Créer mon compte"}
           </button>
         </form>
 
-        <Link href="/auth/login" className="text-blue-800 underline">
+        <Link href="/auth/login" className="text-brand-800 underline">
           J’ai déjà un compte
         </Link>
       </section>
-    </main>
+    </AuthShell>
   );
 }

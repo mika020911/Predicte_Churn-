@@ -33,7 +33,7 @@ export function RiskSettingsForm() {
     if (authLoading) return;
 
     if (!token) {
-      setError("Connecte-toi pour consulter les paramètres.");
+      setError("Connectez-vous pour consulter les paramètres.");
       setLoading(false);
       return;
     }
@@ -82,7 +82,7 @@ export function RiskSettingsForm() {
     }
 
     if (!token) {
-      setError("Connecte-toi pour modifier les paramètres.");
+      setError("Connectez-vous pour modifier les paramètres.");
       return;
     }
 
@@ -145,7 +145,7 @@ export function RiskSettingsForm() {
       <header>
         <h1 className="text-3xl font-bold text-black">Paramètres</h1>
         <p className="mt-2 text-black">
-          Ajuste les seuils qui définissent les zones de risque de ton
+          Ajustez les seuils qui définissent les zones de risque de votre
           organisation. Chaque score est comparé à ces seuils.
         </p>
       </header>

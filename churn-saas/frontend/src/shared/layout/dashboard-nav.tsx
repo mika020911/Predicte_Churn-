@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandMark } from "./brand-mark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/features/auth/context/auth-context";
@@ -118,12 +119,7 @@ export function DashboardNav({
             collapsed ? "lg:justify-center lg:px-0" : ""
           }`}
         >
-          <span
-            aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-800 font-bold text-white"
-          >
-            CS
-          </span>
+          <BrandMark className="h-10 w-10" />
           <span
             className={`text-xl font-bold text-black ${
               collapsed ? "lg:hidden" : ""

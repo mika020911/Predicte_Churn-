@@ -83,7 +83,7 @@ export function CustomerDetail() {
       const customerId = Number(params.id);
 
       if (!token) {
-        setError("Connecte-toi pour consulter cette fiche client.");
+        setError("Connectez-vous pour consulter cette fiche client.");
         setLoading(false);
         return;
       }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "./brand-mark";
 
 type BrandProps = {
   size?: "xl" | "lg" | "splash";
@@ -9,6 +10,12 @@ const sizeClasses = {
   xl: "text-xl",
   lg: "text-lg",
   splash: "text-4xl sm:text-5xl",
+} as const;
+
+const markClasses = {
+  xl: "h-8 w-8",
+  lg: "h-7 w-7",
+  splash: "h-12 w-12 sm:h-14 sm:w-14",
 } as const;
 
 function Word({
@@ -41,8 +48,9 @@ export function Brand({ size = "xl", reveal = false }: BrandProps) {
     <Link
       href="/"
       aria-label="ChurnSight, accueil"
-      className="inline-flex items-center"
+      className="inline-flex items-center gap-2.5"
     >
+      <BrandMark className={markClasses[size]} />
       <span className={`font-bold tracking-tight ${sizeClasses[size]}`}>
         <span className="text-black">
           <Word delay={0} reveal={reveal}>

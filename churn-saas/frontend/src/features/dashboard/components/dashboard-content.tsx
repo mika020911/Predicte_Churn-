@@ -25,7 +25,7 @@ export function DashboardContent() {
 
     if (!token) {
       setDashboard(
-        failedDashboard("Connecte-toi pour consulter le tableau de bord."),
+        failedDashboard("Connectez-vous pour consulter le tableau de bord."),
       );
       return;
     }

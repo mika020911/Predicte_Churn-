@@ -155,7 +155,7 @@ export function ScoreSimulator({
         <div>
           <h2 className="text-xl font-bold text-black">Simuler un scénario</h2>
           <p className="mt-1 text-sm text-black">
-            Modifie les valeurs : le score est recalculé à la volée. Rien n’est
+            Modifiez les valeurs : le score est recalculé à la volée. Rien n’est
             enregistré.
           </p>
         </div>

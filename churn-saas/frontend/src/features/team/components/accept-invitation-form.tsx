@@ -94,7 +94,7 @@ export function AcceptInvitationForm() {
     }
 
     if (!fullName.trim()) {
-      setError("Renseigne ton nom complet.");
+      setError("Renseignez votre nom complet.");
       return;
     }
 
@@ -129,7 +129,7 @@ export function AcceptInvitationForm() {
 
         {preview && (
           <p className="text-black">
-            <strong>{preview.organization_name}</strong> t’invite avec le rôle{" "}
+            <strong>{preview.organization_name}</strong> vous invite avec le rôle{" "}
             <strong>{ROLE_LABELS[preview.role] ?? preview.role}</strong> (
             {preview.email}).
           </p>
